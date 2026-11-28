@@ -98,11 +98,15 @@ hl.window_rule({ match = { class = "^(bitwarden)$" }, float = true, size = "550 
 
 -- Steam: todo flota centrado menos la ventana principal (titulo exacto "Steam").
 -- El regex matchea cualquier titulo distinto de "Steam" (RE2 no tiene lookahead).
+-- Los menus de la barra (Steam / View / ...) son ventanas SIN titulo: por eso .{1,4} y no
+-- .{0,4} (si no, los centraba en la pantalla en vez de abrirlos debajo del boton).
 hl.window_rule({
-    match  = { class = "^(steam)$", initial_title = "^(.{0,4}|.{6,}|[^S].{4}|S[^t].{3}|St[^e].{2}|Ste[^a].|Stea[^m])$" },
+    match  = { class = "^(steam)$", initial_title = "^(.{1,4}|.{6,}|[^S].{4}|S[^t].{3}|St[^e].{2}|Ste[^a].|Stea[^m])$" },
     float  = true,
     center = true,
 })
+-- Menus de la barra (ventanas sin titulo): flotan donde los pone Steam, debajo del boton
+hl.window_rule({ match = { class = "^(steam)$", initial_title = "^$" }, float = true })
 -- Lista de amigos: finita y vertical
 hl.window_rule({
     match  = { class = "^(steam)$", initial_title = "^(Friends List)$" },

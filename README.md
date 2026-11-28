@@ -154,7 +154,7 @@ Matugen les genera el tema, pero no figuran en `packages/`; instalalas aparte si
 - Autostart (`hl.on("hyprland.start")`): waybar, awww-daemon + fondo actual, swaync, hyprpolkitagent, hypridle,
   indicador de autoscroll, cliphist (texto e imágenes). El servicio `autoscroll.service` arranca por systemd.
 - **Window rules:** el diálogo de Bitwarden de LibreWolf y la app Bitwarden flotan centrados en vertical; Proton
-  Authenticator flota; en Steam flota todo menos la ventana principal ("Steam"), y la lista de amigos es angosta.
+  Authenticator flota; en Steam flota centrado todo menos la ventana principal ("Steam") y los menús de la barra (ventanas sin título, que abren debajo del botón), y la lista de amigos es angosta.
   Se ignoran los pedidos de maximizar de las apps.
 - **Workspaces especiales** (scratchpads): "magic" con `SUPER+S` y "claude" (para Claude Code) con `SUPER+Z`;
   `SUPER+SHIFT+S` / `SUPER+SHIFT+Z` mandan la ventana ahí recordando su workspace de origen, y si ya está ahí la
