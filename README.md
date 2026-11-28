@@ -66,7 +66,7 @@ Todo lo de esta tabla está instalado en esta PC; los paquetes exactos están en
 | Notificaciones | SwayNC | `config/swaync` |
 | Menú de apagado | wlogout (íconos teñidos con la paleta) | `config/wlogout` |
 | Lockscreen / idle | hyprlock, hypridle | `config/hypr` |
-| Fondo de pantalla | awww (`awww-daemon`); `SUPER+W` abre un selector en rofi con carpetas | `config/hypr`, `home/Pictures/Wallpapers` |
+| Fondo de pantalla | awww (`awww-daemon`); `SUPER+W` abre un selector en rofi con carpetas | `config/hypr`, `home/Pictures/Wallpapers/Set` |
 | Paleta de colores | matugen | `config/matugen` |
 | Terminal | Kitty (Ghostty configurado) | `config/kitty`, `config/ghostty` |
 | Shell | zsh (zinit, fzf, zoxide, oh-my-posh), bash | `home/.zshrc`, `home/.zshenv`, `config/ohmyposh`, `home/.bashrc` |

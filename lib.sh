@@ -24,7 +24,8 @@ LOCAL_FILES=(hypr/monitors.lua      # resolución, posición y scale de los moni
 # Dotfiles de la home
 HOME_FILES=(.bashrc .bash_profile .bash_logout .gitconfig .zshrc .zshenv .nanorc .tmux.conf)
 # Carpetas de la home (relativas a ~)
-HOME_DIRS=(Pictures/Wallpapers .tmux .fonts .icons)
+# (de los fondos solo se sube Set/: el resto de ~/Pictures/Wallpapers es personal y no viaja)
+HOME_DIRS=(Pictures/Wallpapers/Set .tmux .fonts .icons)
 # Temas de apps que viven en perfiles/datos propios: <origen relativo a ~>|<destino en el repo>
 EXTRA_FILES=(
   ".local/share/ZapZap/customizations/global/css/matugen.css|extra/zapzap/matugen.css"

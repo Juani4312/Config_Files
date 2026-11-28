@@ -202,6 +202,7 @@ A la vista: barra con la isla de workspaces, rofi Spotlight con `SUPER+R` y, des
 - "Ignorar" no pierde nada: esas apps toman los colores nuevos la próxima vez que se reinicien. YouTube (Enhancer)
   se actualiza la próxima vez que abras LibreWolf (el wrapper `~/.local/bin/librewolf` aplica el tema pendiente).
 - Agregar fondos: copiá imágenes a `~/Pictures/Wallpapers` (o a una subcarpeta). Los `.webp` aparecen sin miniatura.
+  Al repo solo se sube `Set/` (`HOME_DIRS` en `lib.sh`): lo que pongas fuera de esa carpeta queda solo en esta PC.
 
 ### Mantener el repo al día (desde la máquina que cambiaste)
 ```bash
