@@ -36,9 +36,9 @@ workspace) lo que no.
 ## Qué contiene el repo
 | Carpeta | Va a |
 |---|---|
-| `config/<x>` | `~/.config/<x>`: hypr, waybar, rofi, kitty, cava, fastfetch, gtk-3.0/4.0, swaync, wlogout, matugen, spicetify, btop, bonsai, neofetch, autostart, nvim, ghostty, ohmyposh, colors, fontconfig, viegphunt, steam-theme, millennium, ZapZap, `vesktop/{themes,settings}`, `tidal-hifi/{themes,userscripts}`, `nvim-kickstart` + archivos sueltos (`mimeapps.list`, `xdg-terminals.list`, `starship.toml`, `qalculate/qalculate-gtk.cfg`, `Code/User/settings.json`, `systemd/user/autoscroll.service`, ...) |
-| `home/` | dotfiles de la home (`.bashrc`, `.bash_profile`, `.zshrc`, `.zshenv`, `.nanorc`, `.tmux.conf`, `.gitconfig`, ...), `.tmux/`, `.fonts/`, `.icons/` y `Pictures/Wallpapers` (sueltos + `Set/`) |
-| `extra/` | temas que viven fuera de `~/.config`: ZapZap, `userChrome/userContent.css` de LibreWolf, extensión de VS Code `local.matugen-theme`, tema `matugen` de Millennium (Steam), tema de PrismLauncher, temas GTK `Matugen-a/b`, cursor `Matu` (`~/.local/share/icons`), `bin/wivrn-dashboard-avahi` y `bin/librewolf` (`~/.local/bin`), `applications/` (`librewolf.desktop` y `nemo.desktop`, en `~/.local/share/applications`), `dconf-interface.ini` (tema GTK, íconos, cursor, fuentes) y `system/` (archivos fuera de `~`: regla udev del autoscroll; patcher del `app.asar` de tidal-hifi + hook de pacman) |
+| `config/<x>` | `~/.config/<x>`: hypr, waybar, rofi, kitty, cava, fastfetch, gtk-3.0/4.0, swaync, wlogout, matugen, spicetify, yay, btop, bonsai, neofetch, autostart, nvim, ghostty, ohmyposh, colors, fontconfig, viegphunt, steam-theme, millennium, ZapZap, `vesktop/{themes,settings}`, `tidal-hifi/{themes,userscripts}`, `nvim-kickstart` + archivos sueltos (`mimeapps.list`, `xdg-terminals.list`, `starship.toml`, `qalculate/qalculate-gtk.cfg`, `Code/User/settings.json`, `systemd/user/autoscroll.service`, ...) |
+| `home/` | dotfiles de la home (`.bashrc`, `.bash_profile`, `.zshrc`, `.zshenv`, `.nanorc`, `.tmux.conf`, `.gitconfig`, ...), `.tmux/`, `.fonts/`, `.icons/` y `Pictures/Wallpapers/Set` (solo esa carpeta: el resto de los fondos no viaja) |
+| `extra/` | temas que viven fuera de `~/.config`: ZapZap, `userChrome/userContent.css` de LibreWolf, extensión de VS Code `local.matugen-theme`, tema `matugen` de Millennium (Steam), tema de PrismLauncher, temas GTK `Matugen-a/b`, cursor `Matu` e íconos del parlante de la waybar (`icons/hicolor`, en `~/.local/share/icons`), `bin/wivrn-dashboard-avahi` y `bin/librewolf` (`~/.local/bin`), `applications/` (`librewolf.desktop` y `nemo.desktop`, en `~/.local/share/applications`), `dconf-interface.ini` (tema GTK, íconos, cursor, fuentes) y `system/` (archivos fuera de `~`: regla udev del autoscroll; patcher del `app.asar` de tidal-hifi + hook de pacman; `/etc/sddm.conf`) |
 | `packages/` | `deps.txt` (a mano: lo que usan las configs y scripts del repo), `pacman.txt` / `aur.txt` (volcado de la PC de origen que regenera `update.sh`) |
 | `install.sh` · `update.sh` · `revert.sh` · `lib.sh` | instalar en una máquina · copiar esta máquina al repo · deshacer una instalación · listas compartidas (qué se sincroniza) |
 
@@ -66,16 +66,17 @@ Todo lo de esta tabla está instalado en esta PC; los paquetes exactos están en
 | Notificaciones | SwayNC | `config/swaync` |
 | Menú de apagado | wlogout (íconos teñidos con la paleta) | `config/wlogout` |
 | Lockscreen / idle | hyprlock, hypridle | `config/hypr` |
+| Login | SDDM con `sddm-astronaut-theme` | `extra/system/etc/sddm.conf` |
 | Fondo de pantalla | awww (`awww-daemon`); `SUPER+W` abre un selector en rofi con carpetas | `config/hypr`, `home/Pictures/Wallpapers/Set` |
 | Paleta de colores | matugen | `config/matugen` |
 | Terminal | Kitty (Ghostty configurado) | `config/kitty`, `config/ghostty` |
 | Shell | zsh (zinit, fzf, zoxide, oh-my-posh), bash | `home/.zshrc`, `home/.zshenv`, `config/ohmyposh`, `home/.bashrc` |
 | Multiplexor | tmux + tpm | `home/.tmux.conf`, `home/.tmux` |
-| File manager | Nemo (default) · Yazi en terminal (`SUPER+SHIFT+E`) · Nautilus de respaldo | `config/gtk-3.0/gtk.css`, `config/mimeapps.list`, `extra/applications/nemo.desktop` |
+| File manager | Nemo (default) · Yazi en terminal (`SUPER+SHIFT+E`) | `config/gtk-3.0/gtk.css`, `config/mimeapps.list`, `extra/applications/nemo.desktop` |
 | Navegadores | LibreWolf (con `userChrome`/`userContent` propios), Google Chrome | `extra/librewolf-chrome` |
 | YouTube | Enhancer for YouTube (extensión de LibreWolf) con CSS y paleta de matugen | `config/matugen/templates/youtube-enhancer*` |
 | Mensajería | ZapZap (WhatsApp) | `extra/zapzap` |
-| Música | tidal-hifi | `config/tidal-hifi/themes` |
+| Música | tidal-hifi (tema + navegación con flechas) y DeaDBeeF: los dos que sigue el módulo de música de la barra | `config/tidal-hifi/{themes,userscripts}` |
 | Editor | VS Code (tema matugen), Neovim (+ kickstart con `vk`), nano | `extra/vscode-matugen-theme`, `config/Code/User/settings.json`, `config/nvim`, `config/nvim-kickstart`, `home/.nanorc` |
 | Steam | Millennium con tema `matugen` | `config/steam-theme`, `config/millennium`, `extra/steam-millennium-theme` |
 | Minecraft | PrismLauncher (tema matugen) | `extra/prismlauncher-theme` |
@@ -92,8 +93,9 @@ Todo lo de esta tabla está instalado en esta PC; los paquetes exactos están en
 | Paquetes | pacman, yay, GNU Stow | `config/yay` |
 | Git | git, GitHub CLI (`gh`) | `home/.gitconfig` |
 
-**Con tema pero sin instalar en esta PC:** Vesktop (`config/vesktop`) y Spicetify (`config/spicetify`).
-Matugen les genera el tema, pero no figuran en `packages/`; instalalas aparte si las querés.
+**Discord:** Vesktop (`config/vesktop`), con el tema de matugen activo; viene en `packages/deps.txt`.
+**Con tema pero sin instalar en esta PC:** Spicetify (`config/spicetify`). Matugen le genera el tema, pero no
+figura en `packages/` (Spotify sí, sin Spicetify); instalalo aparte si lo querés.
 
 ---
 
@@ -233,7 +235,8 @@ Matugen les genera el tema, pero no figuran en `packages/`; instalalas aparte si
     - La ciudad elegida y las recientes se guardan en `~/.local/state/waybar-weather/location.json`, **fuera** de
       `~/.config` a propósito: no se sube al repo y cada máquina tiene la suya. Sin ese archivo: Buenos Aires.
     - Va en `modules-left` de `config` (local: en otra máquina agregalo después de `"custom/clock"`).
-  - Campana de swaync que suena una vez con cada notificación nueva; batería que "respira" cargando y titila crítica;
+  - Campana de swaync (`hypr/scripts/SwayncGroups.py`: cuenta grupos de notificaciones por app, como el panel) que
+    suena una vez con cada notificación nueva; batería que "respira" cargando y titila crítica;
     botón de apagado con glow en `@primary`. Micro-animaciones de hover (una vez): la nota de música salta, la
     tecla del idioma se hunde y el wifi emite dos ondas de brillo.
   - **Tooltips:** todos con el mismo formato: título en ExtraBold · estado, el detalle debajo y al final una línea
@@ -376,4 +379,6 @@ tests/install-e2e.sh    # prueba install x2 + revert en un HOME falso (sin red n
 ```
 `update.sh` no sube el historial de qalculate ni el del diálogo de archivos de Qt (`QtProject.conf`), porque el repo es
 público. Qué se sincroniza se define en los arrays de `lib.sh` (`CONFIG_DIRS`, `CONFIG_FILES`, `HOME_FILES`, `HOME_DIRS`,
-`EXTRA_FILES`, `EXTRA_DIRS`, `SYSTEM_FILES`). Detalle completo en [`instructions.md`](instructions.md).
+`EXTRA_FILES`, `EXTRA_DIRS`, `SYSTEM_FILES`); `LOCAL_FILES` son los propios de cada máquina, `HISTORY_KEYS` el historial
+que no se sube y `OBSOLETE_FILES` lo que el repo ya no trae (`install.sh` lo borra de la máquina, con backup).
+Detalle completo en [`instructions.md`](instructions.md).

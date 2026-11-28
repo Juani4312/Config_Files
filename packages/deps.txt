@@ -1,15 +1,15 @@
 # Paquetes que necesitan las configs y scripts de ESTE repo (repo oficial + AUR, se instalan con yay).
 # Mantenida a mano: update.sh NO la toca (pacman.txt / aur.txt son el volcado completo de la PC de origen).
 # Si agregás una config o script que usa un programa nuevo, sumalo acá.
-# Verificada el 2026-11-27: los 90 nombres existen (repos oficiales / AUR).
+# Verificada el 2026-11-28: los 91 están instalados en la PC de origen (repos oficiales / AUR).
 
 # Hyprland y su ecosistema
 hyprland hypridle hyprlock hyprpicker hyprpolkitagent hyprcursor
 xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
 # Barra, notificaciones, menús, fondo, tema
 waybar swaync wlogout rofi rofi-emoji awww matugen
-# Terminal, archivos, audio
-kitty nemo yazi pavucontrol
+# Terminal, archivos, visor de imágenes, audio
+kitty nemo yazi loupe pavucontrol
 pipewire pipewire-pulse pipewire-alsa wireplumber libpulse pamixer playerctl brightnessctl
 # Capturas y portapapeles
 grim slurp wl-clipboard cliphist

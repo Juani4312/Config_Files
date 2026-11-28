@@ -4,7 +4,7 @@ Guía operativa del repo `Config_Files` (Arch Linux + Hyprland con tema dinámic
 parte de la customización, ver [`README.md`](README.md). Este archivo dice *cómo* hacer cada cosa.
 
 Está escrito para que lo siga una persona o un agente (Claude Code). Los comandos asumen que el repo está en
-`~/Sync` (en la laptop original está en `~/Laptop/Sync`): reemplazá la ruta si es otra.
+`~/Sync` (en la PC de origen está en `~/Laptop/Sync`): reemplazá la ruta si es otra.
 
 ---
 
@@ -114,6 +114,9 @@ Qué hace, en orden:
    `.gitconfig` del repo no trae identidad (repo público) y la incluye desde ahí.
 3. Copia `config/` → `~/.config`, `home/` → `~`, `extra/` → sus rutas (`~/.local/share/...`, `~/.vscode/...`,
    perfil de LibreWolf). Conserva el historial de qalculate y del diálogo de archivos de Qt (el repo no lo tiene).
+   Borra los `OBSOLETE_FILES` de `lib.sh` (archivos que el repo ya no trae, como `volume-sync.js`; la revisión los
+   lista y quedan en el backup), rehace `~/.config/waybar/style.css` como symlink a su variante de `style/` y
+   regenera `~/.local/share/applications/nemo.desktop` desde el `.desktop` del sistema (solo cambia el `Exec`).
 4. Carga `extra/dconf-interface.ini` (tema GTK, íconos, cursor, fuentes).
 5. Apunta las rutas de LibreWolf de `~/.config/matugen/config.toml` al perfil activo de esta máquina, y reescribe
    `/home/<usuario>/` a esta `$HOME` (tema GTK 3/4, marcadores, `librewolf.desktop`, ZapZap).
@@ -255,6 +258,9 @@ Editá los arrays de `lib.sh`:
 - `EXTRA_FILES` / `EXTRA_DIRS`: `"<origen relativo a ~>|<destino en el repo>"`.
 - `SYSTEM_FILES`: rutas absolutas fuera de `~` (se instalan con sudo).
 - `HISTORY_KEYS`: claves de historial que `update.sh` borra antes de subir y `install.sh` conserva.
+- `LOCAL_FILES`: archivos de `~/.config` propios de cada máquina (`update.sh` no los sube, `install.sh` no los pisa).
+- `OBSOLETE_FILES`: si sacás un archivo del repo, ponelo acá (relativo a `~`). Copiar nunca borra, así que sin esto
+  las otras máquinas lo conservarían; `install.sh` lo respalda y lo borra.
 
 Si lo nuevo usa un programa que no está en `packages/deps.txt`, sumalo ahí.
 
@@ -277,7 +283,7 @@ Si Steam cambia sus clases CSS, el tema queda incompleto: `~/.config/steam-theme
 | Síntoma | Causa / solución |
 |---|---|
 | El fondo cambia pero una app no | Mirá `$XDG_RUNTIME_DIR/theme-reload.log`. Las apps de la lista "preguntan" esperan que aceptes el reinicio. |
-| GTK4 (nautilus, apps libadwaita) con colores viejos | GTK4 solo lee el CSS al iniciar: reiniciá la app. |
+| GTK4 (Loupe, apps libadwaita) con colores viejos | GTK4 solo lee el CSS al iniciar: reiniciá la app. |
 | YouTube sin tema | `youtube-enhancer-apply.sh` necesita LibreWolf **cerrado**. Si dice "no hay base de storage", abrí las opciones de Enhancer una vez. Si se reinstaló la extensión, el script encuentra el UUID nuevo solo. |
 | Steam abre en otro workspace | El script lo devuelve en unos segundos (vigila hasta 2 min). Si no, revisá el log. |
 | El mouse no responde bien / binds de mouse por dispositivo no aplican | Hyprland solo ve el mouse virtual del autoscroll: `systemctl --user stop autoscroll` para descartarlo. |
@@ -306,7 +312,8 @@ cd ~/Sync
 ./revert.sh             # revierte el más reciente (pide confirmación)
 ./revert.sh 20261109-120000
 ```
-Restaura cada archivo pisado, borra los que creó la instalación y vuelve a cargar el dconf anterior. Si había
+Restaura cada archivo pisado (también los obsoletos que borró), borra los que creó la instalación y vuelve a
+cargar el dconf anterior. Si había
 symlinks (por ejemplo `~/.config/hypr -> ~/dotfiles/...`), imprime los comandos `rm` + `ln -s` para recrearlos;
 correlos si querés volver a ese estado.
 
