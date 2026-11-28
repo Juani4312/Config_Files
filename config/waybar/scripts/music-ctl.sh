@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Controles del módulo de música de waybar (el estado lo escribe music.py).
-# Solo actúa sobre el reproductor que muestra la barra (tidal-hifi o DeaDBeeF).
+# Solo actúa sobre el reproductor que muestra la barra (tidal-hifi, Spotify o DeaDBeeF).
 #   music-ctl.sh menu                   -> abre/cierra el mini menú (music-popup.py)
 #   music-ctl.sh play-pause|next|previous
 #   music-ctl.sh seek +5|-10            -> adelanta/atrasa N segundos
@@ -8,7 +8,7 @@
 #                                          PipeWire (no el del sistema ni el slider
 #                                          interno del reproductor); paso 1/2/5 %
 #   music-ctl.sh focus                  -> enfoca la ventana del reproductor
-#   music-ctl.sh cycle                  -> alterna entre tidal y DeaDBeeF (todas las barras)
+#   music-ctl.sh cycle                  -> pasa al siguiente reproductor abierto (todas las barras)
 run="${XDG_RUNTIME_DIR:-/tmp}/waybar-music"
 player='' cls=''
 [ -r "$run/state" ] && { read -r player; read -r _; read -r cls; } < "$run/state"
@@ -34,11 +34,12 @@ volume)
   # volumen del stream de la app en PipeWire (como pavucontrol), no el interno
   # del reproductor (ver music_stream.py); paso 1/2/5 % según nivel
   case "$2" in up|down) ;; *) exit 1 ;; esac
-  case "$cls" in tidal|deadbeef) ;; *) exit 0 ;; esac
+  case "$cls" in tidal|spotify|deadbeef) ;; *) exit 0 ;; esac
   exec "$(dirname "$(readlink -f "$0")")/music_stream.py" step "$cls" "$2" ;;
 focus)
   case "$cls" in
     tidal)    win='class:tidal-hifi' ;;
+    spotify)  win='class:Spotify' ;;
     deadbeef) win='class:(?i)deadbeef' ;;
     *)        exit 0 ;;
   esac

@@ -21,6 +21,7 @@ puddletag
 python-eyed3
 rtl8852cu-dkms-git
 sddm-astronaut-theme
+spicetify-cli
 spotiflac-bin
 spotify
 stremio-enhanced-bin

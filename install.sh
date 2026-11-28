@@ -364,6 +364,20 @@ if [ -f "$TIDAL_ASAR" ] && [ -f "$TIDAL_PATCH" ] && ! grep -q "tidal-hifi-usersc
   [[ "$ans" =~ ^[sSyY]$ ]] && sudo /usr/bin/python3 "$TIDAL_PATCH" "$TIDAL_ASAR"
 fi
 
+# Spotify: Spicetify con el tema Matugen (sigue el fondo). setup.sh crea config-xpui.ini (propio de cada
+# máquina), da permisos en /opt/spotify con sudo y aplica; después lo re-aplica el hook de pacman en cada
+# actualización de Spotify. Necesita que Spotify se haya abierto una vez (~/.config/spotify/prefs).
+SPICE_SETUP="$HOME/.config/spicetify/setup.sh"
+if command -v spicetify >/dev/null && [ -d /opt/spotify/Apps ] && [ -f "$SPICE_SETUP" ]; then
+  if [ ! -f "$HOME/.config/spotify/prefs" ]; then
+    echo "skip  spicetify: abrí Spotify una vez y corré ~/.config/spicetify/setup.sh"
+  elif [ -f /opt/spotify/Apps/xpui.spa ] \
+       || ! grep -qsE '^current_theme *= *Matugen' "$HOME/.config/spicetify/config-xpui.ini"; then
+    ans=s; [ "$YES" -eq 1 ] || read -rp "¿Aplicar Spicetify a Spotify (tema Matugen)? [s/N] " ans
+    if [[ "$ans" =~ ^[sSyY]$ ]]; then bash "$SPICE_SETUP" || echo "spicetify: falló setup.sh"; fi
+  fi
+fi
+
 # Servicios de usuario (autoscroll): habilitarlos si vinieron en el repo
 if [ -f "$HOME/.config/systemd/user/autoscroll.service" ] && command -v systemctl >/dev/null; then
   systemctl --user daemon-reload || true
@@ -375,7 +389,8 @@ fi
 chmod +x "$HOME"/.local/bin/wivrn-dashboard-avahi 2>/dev/null || true
 chmod +x "$HOME"/.config/hypr/scripts/* \
          "$HOME"/.config/rofi/*.sh "$HOME"/.config/viegphunt/*.sh "$HOME"/.config/steam-theme/*.sh \
-         "$HOME"/.config/matugen/scripts/*.sh "$HOME"/.config/waybar/scripts/* 2>/dev/null || true
+         "$HOME"/.config/matugen/scripts/*.sh "$HOME"/.config/waybar/scripts/* \
+         "$HOME"/.config/spicetify/*.sh 2>/dev/null || true
 
 echo "Listo. Para deshacer: $REPO/revert.sh $(basename "$BACKUP")"
 echo "Recargá: hyprctl reload; reiniciá waybar. Para instalar paquetes: ./install.sh -p"

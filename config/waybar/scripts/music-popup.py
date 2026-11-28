@@ -4,7 +4,7 @@
 Popup GTK3 + layer-shell que aparece debajo del ícono: carátula, título,
 artista, álbum, barra de progreso (click/arrastre = ir a ese punto),
 anterior / pausa / siguiente, de qué reproductor viene (con botón para
-alternar si están abiertos tidal-hifi y DeaDBeeF) y volumen de la app (su
+alternar si hay más de uno abierto: tidal-hifi, Spotify, DeaDBeeF) y volumen de la app (su
 stream en PipeWire, como pavucontrol; el slider interno del reproductor queda
 independiente — ver music_stream.py). Es lo mismo que la rueda sobre el ícono:
 la rueda sobre el slider usa music-ctl.sh volume, así los pasos son iguales.
@@ -65,8 +65,8 @@ ZONE_PAD = 16        # margen alrededor del popup que todavía cuenta como "aden
 HYPR_SOCK = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "hypr",
                          os.environ.get("HYPRLAND_INSTANCE_SIGNATURE", ""), ".socket.sock")
 
-ALLOWED = {"tidal-hifi", "deadbeef"}
-SOURCES = {"tidal": "TIDAL", "deadbeef": "DeaDBeeF"}
+ALLOWED = {"tidal-hifi", "spotify", "deadbeef"}
+SOURCES = {"tidal": "TIDAL", "spotify": "Spotify", "deadbeef": "DeaDBeeF"}
 I_MUSIC, I_DISK = "\U000f075a", "\U000f02ca"
 I_PREV, I_NEXT = "\U000f04ae", "\U000f04ad"
 I_PLAY, I_PAUSE = "\U000f040a", "\U000f03e4"
@@ -609,6 +609,8 @@ class Popup(Gtk.Window):
         url = m.get("mpris:artUrl") or ""
         if "resources.tidal.com" in url:     # 320px alcanza y baja mucho menos
             url = url.replace("1280x1280", "320x320")
+        elif "i.scdn.co/image/ab67616d0000b273" in url:   # Spotify: 640px -> 300px
+            url = url.replace("ab67616d0000b273", "ab67616d00001e02")
         if url != self.art_url:
             self.art_url = url
             self.set_art(None)

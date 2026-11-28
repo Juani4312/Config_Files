@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Módulo de música para waybar: SOLO tidal-hifi y DeaDBeeF (MPRIS).
+"""Módulo de música para waybar: SOLO tidal-hifi, Spotify y DeaDBeeF (MPRIS).
 
 Escucha los reproductores con libplayerctl (GObject) e ignora todo lo demás
 (navegadores, zapzap, el `chromium.instanceN` que expone Electron, etc.).
 
-- stdout: JSON del módulo custom/music: solo el ícono 󰝚 (clase tidal/deadbeef
+- stdout: JSON del módulo custom/music: solo el ícono 󰝚 (clase tidal/spotify/deadbeef
   + playing/paused); el detalle está en el mini menú (music-popup.py).
 - $XDG_RUNTIME_DIR/waybar-music/state: reproductor activo, estado y clase;
   lo leen el mini menú y los controles (music-ctl.sh).
@@ -41,6 +41,7 @@ except (ImportError, ValueError):
 # nombre MPRIS en minúscula -> (etiqueta, clase css)
 SOURCES = {
     "tidal-hifi": ("TIDAL", "tidal"),
+    "spotify": ("Spotify", "spotify"),
     "deadbeef": ("DeaDBeeF", "deadbeef"),   # archivos locales
 }
 ICON = "\U000f075a"   # 󰝚

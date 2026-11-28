@@ -1,0 +1,74 @@
+/* Tema Matugen de Spicetify: los colores salen de color.ini (matugen, paleta del fondo de pantalla)
+   como --spice-<clave> / --spice-rgb-<clave>. Acá solo va lo que replace_colors no cubre: acentos en
+   primary en vez del verde de Spotify, el ícono sobre el botón de play en on_primary, superficies de
+   Material (container / container_high) y scrollbars finas como en el resto del sistema. */
+
+/* ---- acentos: el "verde" de Spotify (botones de play, toggles, links activos) ---- */
+.encore-bright-accent-set,
+.encore-dark-theme .encore-bright-accent-set {
+  --background-base: var(--spice-button-active) !important;
+  --background-highlight: var(--spice-button-active) !important;
+  --background-press: var(--spice-button-active) !important;
+  --text-base: var(--spice-on-button) !important;
+  --text-bright-accent: var(--spice-on-button) !important;
+  --essential-base: var(--spice-on-button) !important;
+}
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set {
+  --text-bright-accent: var(--spice-button) !important;
+  --essential-bright-accent: var(--spice-button) !important;
+  --text-positive: var(--spice-button) !important;
+  --essential-positive: var(--spice-button) !important;
+}
+
+/* ---- barras de progreso y volumen: relleno en primary siempre (no blanco que pasa a verde) ---- */
+.progress-bar {
+  --fg-color: var(--spice-button) !important;
+  --is-active-fg-color: var(--spice-button) !important;
+  --bg-color: rgba(var(--spice-rgb-text), 0.22) !important;
+}
+
+/* ---- fila seleccionada / con el mouse en listas de temas ---- */
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow:focus-within {
+  background-color: rgba(var(--spice-rgb-selected-row), 0.08) !important;
+}
+.main-trackList-trackListRow.main-trackList-selected,
+.main-trackList-trackListRow[aria-selected="true"] {
+  background-color: rgba(var(--spice-rgb-selected-row), 0.16) !important;
+}
+
+/* ---- menús contextuales, tooltips y popovers: container_high redondeado ---- */
+.main-contextMenu-menu,
+[data-tippy-root] .main-contextMenu-menu {
+  background-color: var(--spice-surface-container-high) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(var(--spice-rgb-shadow), 0.45) !important;
+}
+.main-contextMenu-menuItemButton:hover,
+.main-contextMenu-menuItemButton:focus {
+  background-color: rgba(var(--spice-rgb-text), 0.08) !important;
+}
+
+/* ---- scrollbars finas, como en GTK / LibreWolf ---- */
+::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+::-webkit-scrollbar-thumb,
+.os-scrollbar-handle {
+  background-color: rgba(var(--spice-rgb-misc), 0.45) !important;
+  border-radius: 4px !important;
+}
+::-webkit-scrollbar-thumb:hover,
+.os-scrollbar-handle:hover {
+  background-color: rgba(var(--spice-rgb-misc), 0.7) !important;
+}
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+/* ---- selección de texto ---- */
+::selection {
+  background-color: rgba(var(--spice-rgb-button), 0.35);
+}

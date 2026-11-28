@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Volumen de la APP del reproductor en PipeWire (su stream / sink-input, como
 el mezclador de pavucontrol), NO el volumen interno del reproductor: el slider
-de TIDAL (o de DeaDBeeF) queda independiente y nunca se toca.
+de TIDAL (o de Spotify / DeaDBeeF) queda independiente y nunca se toca.
 
 Antes la rueda usaba el Volume de MPRIS, y para que TIDAL no lo pisara en el
 tema siguiente un userscript (volume-sync.js) lo copiaba a TIDAL. Pero TIDAL
@@ -13,9 +13,9 @@ WirePlumber recuerda el volumen del stream por app, así que sobrevive a los
 cambios de tema y a que Chromium cierre el stream en pausa (~12 s) y lo abra
 de nuevo al seguir. Sin stream (en pausa larga / cerrado) no hay qué cambiar.
 
-Uso (music-ctl.sh):  music_stream.py step tidal|deadbeef up|down
-                     music_stream.py get  tidal|deadbeef
-                     music_stream.py set  tidal|deadbeef PCT
+Uso (music-ctl.sh):  music_stream.py step tidal|spotify|deadbeef up|down
+                     music_stream.py get  tidal|spotify|deadbeef
+                     music_stream.py set  tidal|spotify|deadbeef PCT
 Como módulo: volumes(), set_pct(), step_pct(), Watcher (pactl subscribe).
 """
 import json
@@ -26,8 +26,9 @@ import sys
 
 # clase de music.py -> nombres con los que aparece el stream
 # (tidal-hifi: application.name/binary "tidal-hifi"; DeaDBeeF va por
-#  pipewire-alsa: application.id "music.deadbeef.player", binary "deadbeef")
-APPS = {"tidal": ("tidal-hifi",), "deadbeef": ("deadbeef",)}
+#  pipewire-alsa: application.id "music.deadbeef.player", binary "deadbeef";
+#  Spotify: application.name "Spotify", sin binary; no cierra el stream al pausar)
+APPS = {"tidal": ("tidal-hifi",), "spotify": ("spotify",), "deadbeef": ("deadbeef",)}
 
 RUN = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "waybar-music")
 
@@ -201,7 +202,7 @@ class Watcher:
 
 def main(argv):
     if len(argv) < 3 or argv[2] not in APPS:
-        print("usage: music_stream.py get|set|step tidal|deadbeef [PCT|up|down]",
+        print("usage: music_stream.py get|set|step tidal|spotify|deadbeef [PCT|up|down]",
               file=sys.stderr)
         return 2
     cmd, cls = argv[1], argv[2]

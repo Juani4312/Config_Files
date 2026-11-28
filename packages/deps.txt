@@ -1,7 +1,7 @@
 # Paquetes que necesitan las configs y scripts de ESTE repo (repo oficial + AUR, se instalan con yay).
 # Mantenida a mano: update.sh NO la toca (pacman.txt / aur.txt son el volcado completo de la PC de origen).
 # Si agregás una config o script que usa un programa nuevo, sumalo acá.
-# Verificada el 2026-11-28: los 91 están instalados en la PC de origen (repos oficiales / AUR).
+# Verificada el 2026-11-28: los 93 están instalados en la PC de origen (repos oficiales / AUR).
 
 # Hyprland y su ecosistema
 hyprland hypridle hyprlock hyprpicker hyprpolkitagent hyprcursor
@@ -26,5 +26,5 @@ ttf-jetbrains-mono-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-segoe-ui-
 # Shell y editor (zsh + zinit, oh-my-posh, nvim con lazy.nvim/mason/telescope)
 zsh fzf eza bat zoxide fastfetch oh-my-posh git tmux neovim ripgrep fd nodejs npm unzip
 # Apps con tema de matugen o binds propios
-librewolf google-chrome tidal-hifi-bin zapzap steam millennium prismlauncher vesktop
+librewolf google-chrome tidal-hifi-bin spotify spicetify-cli zapzap steam millennium prismlauncher vesktop
 visual-studio-code-bin qalculate-gtk btop cava deadbeef

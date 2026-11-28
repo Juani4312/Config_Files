@@ -5,7 +5,8 @@
 # Carpetas de ~/.config que se sincronizan (cada una es ~/.config/<nombre>)
 # (los que en esta PC son symlinks a ~/dotfiles se copian con su contenido real)
 CONFIG_DIRS=(hypr waybar rofi kitty cava fastfetch gtk-3.0 gtk-4.0 swaync wlogout
-             matugen spicetify yay btop bonsai neofetch autostart
+             matugen yay btop bonsai neofetch autostart
+             spicetify                     # Spotify: tema Matugen + setup.sh/refresh.sh (config-xpui.ini es local)
              nvim ghostty ohmyposh colors fontconfig viegphunt
              steam-theme millennium ZapZap
              nvim-kickstart                # alias vk (NVIM_APPNAME=nvim-kickstart)
@@ -20,7 +21,8 @@ CONFIG_FILES=(pavucontrol.ini QtProject.conf mimeapps.list xdg-terminals.list st
 # no los pisa si ya existen (solo los crea si faltan y el repo los tiene).
 LOCAL_FILES=(hypr/monitors.lua      # resolución, posición y scale de los monitores
              waybar/config          # barras por monitor y qué workspaces muestran
-             rofi/power-menu.sh)    # laptop: menú de modos de energía (click en la batería)
+             rofi/power-menu.sh     # laptop: menú de modos de energía (click en la batería)
+             spicetify/config-xpui.ini)  # rutas de Spotify y versión del backup de Spicetify (lo crea setup.sh)
 # Dotfiles de la home
 HOME_FILES=(.bashrc .bash_profile .bash_logout .gitconfig .zshrc .zshenv .nanorc .tmux.conf)
 # Carpetas de la home (relativas a ~)
@@ -60,6 +62,9 @@ SYSTEM_FILES=(
   /usr/local/lib/tidal-hifi-userscripts/patch-asar.py
   /etc/pacman.d/hooks/tidal-hifi-userscripts.hook
   /etc/sddm.conf                              # tema del login: sddm-astronaut-theme
+  # Spicetify: ACL del usuario en /opt/spotify + re-aplicar el tema cada vez que se actualiza Spotify
+  /usr/local/lib/spicetify-matugen/spotify-perms.sh
+  /etc/pacman.d/hooks/spicetify-matugen.hook
 )
 # Archivos que el repo ya no trae y que install.sh borra de la máquina (con backup: revert.sh los repone),
 # porque copiar nunca borra nada. Rutas relativas a ~.
@@ -67,6 +72,8 @@ OBSOLETE_FILES=(
   # muteaba tidal al pasar de tema (copiaba las rampas de volumen de TIDAL a su slider); la waybar
   # ahora usa el volumen del stream en PipeWire (waybar/scripts/music_stream.py)
   .config/tidal-hifi/userscripts/volume-sync.js
+  # tema "text" de Spicetify (solo tenía el color.ini de matugen): ahora es Themes/Matugen
+  .config/spicetify/Themes/text/color.ini
 )
 # Archivos de ~/.config que mezclan historial con opciones: update.sh borra esas líneas antes de subirlos
 # (repo público) e install.sh conserva las de esta máquina. <archivo relativo a ~/.config>|<regex de las claves>

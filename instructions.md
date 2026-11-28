@@ -17,9 +17,9 @@ Leé esto antes de ejecutar nada.
    después de que el usuario apruebe la revisión. `-p` instala paquetes con `sudo`: pedí permiso explícito.
 3. **Nunca escribas dentro de `~/dotfiles`.** Varios `~/.config/<x>` pueden ser symlinks ahí; `install.sh` ya los
    reemplaza por copias reales y anota el symlink en el backup.
-4. **No pises los archivos propios de cada máquina** (`LOCAL_FILES` en `lib.sh`): `~/.config/hypr/monitors.lua` y
-   `~/.config/waybar/config` y `~/.config/rofi/power-menu.sh` (este último solo existe en la laptop). `install.sh`
-   los crea solo si faltan y `update.sh` no los sube al repo.
+4. **No pises los archivos propios de cada máquina** (`LOCAL_FILES` en `lib.sh`): `~/.config/hypr/monitors.lua`,
+   `~/.config/waybar/config`, `~/.config/rofi/power-menu.sh` (este último solo existe en la laptop) y
+   `~/.config/spicetify/config-xpui.ini`. `install.sh` los crea solo si faltan y `update.sh` no los sube al repo.
 5. **Editá templates, no archivos generados.** Todo lo que genera matugen (ver la tabla de templates en el README) se
    pisa en cada cambio de fondo. La fuente está en `~/.config/matugen/templates/`.
 6. **Reiniciar apps interrumpe al usuario:** LibreWolf corta videos, tidal-hifi corta la música y Steam cierra juegos.
@@ -76,6 +76,13 @@ Leé esto antes de ejecutar nada.
     Steam regenerá las reglas (`~/.config/steam-theme/build.sh --regen`) y reiniciá Steam (preguntá antes: cierra juegos).
 19. **zsh no separa variables en palabras:** `xdg-mime default app.desktop $types` con varios tipos escribe una sola
     línea basura en `mimeapps.list`. Usá un loop en bash (o `${=types}` en zsh).
+20. **Spotify / Spicetify:** nunca corras `spicetify` como root (se niega, y lo que escribe Spotify no lo puede
+    leer). `spicetify apply` / `backup apply` **reinician Spotify** (corta la música): usá `-n` y avisá; para
+    probar CSS alcanza con editar `~/.config/spicetify/Themes/Matugen/user.css` y `spicetify -n refresh` (el
+    `theme.js` lo recarga solo en unos segundos). El backup de fábrica está en `~/.local/state/spicetify/`, no en
+    `~/.config`. Los permisos de `/opt/spotify` son una ACL del usuario (`getfacl /opt/spotify`), no `chmod a+wr`.
+    Agregar un reproductor al módulo de música de la barra = su nombre MPRIS en `SOURCES`/`ALLOWED` de
+    `music.py`/`music-popup.py`, su stream en `APPS` de `music_stream.py` y su clase en `music-ctl.sh`.
 
 ---
 
@@ -126,9 +133,12 @@ Qué hace, en orden:
    si ya existe, respeta el fondo que eligió esta máquina.
 7. Instala con `sudo` (pregunta) los archivos de sistema que cambiaron: `/etc/udev/rules.d/70-mouse-uaccess.rules`
    (mouse + `/dev/uinput` para el autoscroll), `/usr/local/lib/tidal-hifi-userscripts/patch-asar.py`,
-   `/etc/pacman.d/hooks/tidal-hifi-userscripts.hook` y `/etc/sddm.conf` (tema del login). Las
+   `/etc/pacman.d/hooks/tidal-hifi-userscripts.hook`, `/usr/local/lib/spicetify-matugen/spotify-perms.sh`,
+   `/etc/pacman.d/hooks/spicetify-matugen.hook` y `/etc/sddm.conf` (tema del login). Las
    versiones anteriores quedan en `backups/<fecha>/system/<ruta>` (y los que no existían, en `system-created.txt`). Si
    tidal-hifi está instalado y su `app.asar` no tiene el cargador, pregunta y lo parchea (navegación con flechas).
+   Si Spotify y `spicetify-cli` están instalados y Spotify no tiene el tema, pregunta y corre
+   `~/.config/spicetify/setup.sh` (config de Spicetify + ACL en `/opt/spotify` con `sudo` + `backup apply`).
 8. Habilita `autoscroll.service` (systemd de usuario; si no estaba habilitado lo anota en `enabled.txt` para que
    `revert.sh` lo deshabilite) y da permisos de ejecución a los scripts.
 
@@ -175,6 +185,7 @@ Estas cosas no se pueden copiar como archivos.
 | **Steam (Millennium)** | `millennium` (AUR) instalado; abrí Steam una vez. El tema `matugen` ya queda activo por `~/.config/millennium/config.json`. Si falta CSS: `~/.config/steam-theme/build.sh --regen`. |
 | **VS Code** | La extensión `local.matugen-theme` se copia sola; si no aparece el tema, elegí "Matugen" en *Preferences: Color Theme*. |
 | **tidal-hifi** | `install.sh` elige `matugen.css` (si tidal-hifi ya estaba instalado). Para las flechas: si tidal-hifi se instaló *después* de `install.sh`, corré `install.sh` de nuevo (o `sudo python3 /usr/local/lib/tidal-hifi-userscripts/patch-asar.py`) y reiniciá tidal-hifi. |
+| **Spotify (Spicetify)** | `spotify` y `spicetify-cli` vienen en `deps.txt`. Abrí y cerrá Spotify una vez (crea `~/.config/spotify/prefs`) y corré `~/.config/spicetify/setup.sh` (o `install.sh` de nuevo); después reiniciá Spotify. Las actualizaciones de Spotify las re-parchea solo el hook de pacman. |
 | **Vesktop** | Viene en `deps.txt`; el tema `matugen.css` ya queda activo por `~/.config/vesktop/settings/settings.json`. |
 | **PrismLauncher** | `install.sh` elige el tema `matugen` (si Prism ya estaba instalado; si no, corré `install.sh` de nuevo). |
 | **Autoscroll** | La regla udev se aplica al reconectar el mouse o reiniciar. Comprobá con `systemctl --user status autoscroll`. |
@@ -290,7 +301,8 @@ Si Steam cambia sus clases CSS, el tema queda incompleto: `~/.config/steam-theme
 | El autoscroll arranca con clic medio sin `Super` | Config vieja que seguía `Super_L` con binds de release (Hyprland los sombrea). Actualizá `keybinds.lua` y `autoscroll.py` desde el repo y `systemctl --user restart autoscroll`. `journalctl --user -u autoscroll` muestra cada `start`/`stop`. |
 | Nemo: `Supr` no manda nada a la papelera | Nemo se abrió desde el portal (ej. "abrir carpeta" de otra app) y heredó `GIO_USE_VFS=local`. `~/.local/share/applications/nemo.desktop` lo evita (`Exec=env -u GIO_USE_VFS nemo`); `install.sh` lo rehace desde el `.desktop` del sistema. Para salir del paso: `nemo --quit` y abrirlo de nuevo. |
 | Waybar no aparece | `waybar` en una terminal muestra el error; `SUPER+O` la reinicia. |
-| Waybar: no aparece el ícono de música | Solo se ve con tidal-hifi o DeaDBeeF abiertos (DeaDBeeF necesita su plugin MPRIS, viene con el paquete). `playerctl -l` debe listar `tidal-hifi` / `DeaDBeeF`. En la laptop, `"custom/music"` tiene que estar en `modules-right` de `~/.config/waybar/config` (es local). Para ver errores: `~/.config/waybar/scripts/music.py` en una terminal. |
+| Spotify con el verde y los grises de fábrica | Spicetify no está aplicado (pasa si Spotify se actualizó por fuera de pacman o falló el hook): `ls /opt/spotify/Apps` muestra `xpui.spa` en vez de la carpeta `xpui`. Corré `~/.config/spicetify/setup.sh` y reiniciá Spotify. Si no cambia de color con `SUPER+W`: `spicetify -n refresh` en una terminal muestra el error. |
+| Waybar: no aparece el ícono de música | Solo se ve con tidal-hifi, Spotify o DeaDBeeF abiertos (DeaDBeeF necesita su plugin MPRIS, viene con el paquete). `playerctl -l` debe listar `tidal-hifi` / `spotify` / `DeaDBeeF`. En la laptop, `"custom/music"` tiene que estar en `modules-right` de `~/.config/waybar/config` (es local). Para ver errores: `~/.config/waybar/scripts/music.py` en una terminal. |
 | Waybar: no aparece la temperatura | `"custom/weather#ba"` tiene que estar en `modules-left` de `~/.config/waybar/config` (es local). `~/.config/waybar/scripts/weather.py` en una terminal muestra el JSON o el error; sin red usa `~/.cache/waybar-weather.json`. |
 | Waybar: el click en la temperatura no abre el pronóstico | `~/.config/waybar/scripts/weather-popup.py` en una terminal: si no hay `gtk-layer-shell` cae a la página HTML (lo avisa en stderr). Para probarlo sin que tome el teclado: `WEATHER_POPUP_TEST=3 …/weather-popup.py`. |
 | Waybar: el clima muestra otra ciudad / volver a Buenos Aires | Click derecho en la temperatura para buscar otra. Para volver al valor por defecto: `rm ~/.local/state/waybar-weather/location.json` (también borra las recientes) y click en la temperatura → `R`. El buscador se prueba sin tomar el teclado con `WEATHER_POPUP_TEST=3 WEATHER_SEARCH_QUERY=cordoba …/weather-search.py`. |
@@ -327,6 +339,8 @@ regla y borra `~/.gitconfig.local` / los archivos de tema que creó.
 - **Los servicios del sistema** que habilitó `-p` (`NetworkManager`, `bluetooth`, `sddm`): `sudo systemctl disable <servicio>`.
 - **El `app.asar` parcheado de tidal-hifi:** reinstalá el paquete para recuperar el original (`yay -S tidal-hifi-bin`).
   Para desactivar solo las flechas: borrá `~/.config/tidal-hifi/userscripts/arrow-nav.js`.
+- **Spicetify en Spotify:** `spicetify restore` (Spotify vuelve a fábrica; lo reinicia), `sudo setfacl -R -b /opt/spotify`
+  (saca la ACL) y `rm ~/.config/spicetify/config-xpui.ini` (así el hook de pacman no lo vuelve a aplicar).
 - **Los paquetes** instalados con `-p`: desinstalalos a mano (`sudo pacman -Rns <paquete>`).
 - **El tema de Enhancer for YouTube:** en las opciones de la extensión, Theme → desactivá "Custom theme" o elegí otro
   tema. La base original quedó en `<perfil>/storage/default/moz-extension+++<uuid>*/idb/*.sqlite.bak-matugen`; se puede

@@ -1,0 +1,13 @@
+# Después de instalar/actualizar Spotify: permisos para Spicetify (ACL del usuario) y re-aplicar el tema
+# (una actualización deja Spotify sin parchear). Script: /usr/local/lib/spicetify-matugen/spotify-perms.sh
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = spotify
+Target = spicetify-cli
+
+[Action]
+Description = Applying Spicetify (Matugen theme) to Spotify...
+When = PostTransaction
+Exec = /usr/bin/bash /usr/local/lib/spicetify-matugen/spotify-perms.sh

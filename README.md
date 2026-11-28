@@ -7,9 +7,9 @@ Mi customización de Arch Linux + Hyprland, lista para clonar en otra PC.
 los temas de ~25 apps; después `theme-reload.sh` recarga en vivo lo que puede y reinicia (en su mismo
 workspace) lo que no.
 
-![Escritorio con paleta azul: fastfetch, cbonsai y btop en mosaico, con el selector de wallpapers (SUPER+W) abierto](screenshots/desktop.webp)
+![Escritorio con paleta azul: btop, fastfetch y cbonsai en mosaico, con el launcher rofi estilo Spotlight (SUPER+R) abierto](screenshots/desktop.webp)
 
-![Paleta sepia: Steam con el tema de Millennium y el launcher rofi estilo Spotlight buscando "steam"](screenshots/steam-rofi.webp)
+![Paleta sepia: Steam con el tema de Millennium y el selector de wallpapers (SUPER+W) abierto encima](screenshots/steam-rofi.webp)
 
 <sub>Mismo sistema con dos fondos distintos: al elegir un wallpaper con <code>SUPER+W</code>, todo (barra, bordes, terminal, rofi, GTK, Steam, YouTube...) toma su paleta.</sub>
 
@@ -38,7 +38,7 @@ workspace) lo que no.
 |---|---|
 | `config/<x>` | `~/.config/<x>`: hypr, waybar, rofi, kitty, cava, fastfetch, gtk-3.0/4.0, swaync, wlogout, matugen, spicetify, yay, btop, bonsai, neofetch, autostart, nvim, ghostty, ohmyposh, colors, fontconfig, viegphunt, steam-theme, millennium, ZapZap, `vesktop/{themes,settings}`, `tidal-hifi/{themes,userscripts}`, `nvim-kickstart` + archivos sueltos (`mimeapps.list`, `xdg-terminals.list`, `starship.toml`, `qalculate/qalculate-gtk.cfg`, `Code/User/settings.json`, `systemd/user/autoscroll.service`, ...) |
 | `home/` | dotfiles de la home (`.bashrc`, `.bash_profile`, `.zshrc`, `.zshenv`, `.nanorc`, `.tmux.conf`, `.gitconfig`, ...), `.tmux/`, `.fonts/`, `.icons/` y `Pictures/Wallpapers/Set` (solo esa carpeta: el resto de los fondos no viaja) |
-| `extra/` | temas que viven fuera de `~/.config`: ZapZap, `userChrome/userContent.css` de LibreWolf, extensión de VS Code `local.matugen-theme`, tema `matugen` de Millennium (Steam), tema de PrismLauncher, temas GTK `Matugen-a/b`, cursor `Matu` e íconos del parlante de la waybar (`icons/hicolor`, en `~/.local/share/icons`), `bin/wivrn-dashboard-avahi` y `bin/librewolf` (`~/.local/bin`), `applications/` (`librewolf.desktop` y `nemo.desktop`, en `~/.local/share/applications`), `dconf-interface.ini` (tema GTK, íconos, cursor, fuentes) y `system/` (archivos fuera de `~`: regla udev del autoscroll; patcher del `app.asar` de tidal-hifi + hook de pacman; `/etc/sddm.conf`) |
+| `extra/` | temas que viven fuera de `~/.config`: ZapZap, `userChrome/userContent.css` de LibreWolf, extensión de VS Code `local.matugen-theme`, tema `matugen` de Millennium (Steam), tema de PrismLauncher, temas GTK `Matugen-a/b`, cursor `Matu` e íconos del parlante de la waybar (`icons/hicolor`, en `~/.local/share/icons`), `bin/wivrn-dashboard-avahi` y `bin/librewolf` (`~/.local/bin`), `applications/` (`librewolf.desktop` y `nemo.desktop`, en `~/.local/share/applications`), `dconf-interface.ini` (tema GTK, íconos, cursor, fuentes) y `system/` (archivos fuera de `~`: regla udev del autoscroll; patcher del `app.asar` de tidal-hifi + hook de pacman; script + hook de pacman de Spicetify; `/etc/sddm.conf`) |
 | `packages/` | `deps.txt` (a mano: lo que usan las configs y scripts del repo), `pacman.txt` / `aur.txt` (volcado de la PC de origen que regenera `update.sh`) |
 | `install.sh` · `update.sh` · `revert.sh` · `lib.sh` | instalar en una máquina · copiar esta máquina al repo · deshacer una instalación · listas compartidas (qué se sincroniza) |
 
@@ -48,7 +48,8 @@ son symlinks a `~/dotfiles` en esta PC; acá se guarda el **contenido real** (`t
 Archivos propios de cada máquina que **no** viajan (`LOCAL_FILES` en `lib.sh`): `~/.config/hypr/monitors.lua`
 (resolución, posición, scale), `~/.config/waybar/config` (qué barras hay en cada monitor y qué workspaces muestran)
 y `~/.config/rofi/power-menu.sh` (solo en la laptop: menú de modos de energía de `power-profiles-daemon`, que se
-abre con click en la batería de waybar; el tiempo restante pasa al click derecho).
+abre con click en la batería de waybar; el tiempo restante pasa al click derecho), además de
+`~/.config/spicetify/config-xpui.ini` (rutas de Spotify y versión del backup de Spicetify, lo crea `setup.sh`).
 `update.sh` no los sube e `install.sh` no los pisa si ya existen; si faltan, `install.sh` genera `monitors.lua` y
 copia el `config` del repo (default: variante `bintang default`, la de la PC). Tampoco viaja el symlink
 `~/.config/hypr/current_wallpaper` (lo crean `install.sh` y el selector de fondos).
@@ -76,7 +77,7 @@ Todo lo de esta tabla está instalado en esta PC; los paquetes exactos están en
 | Navegadores | LibreWolf (con `userChrome`/`userContent` propios), Google Chrome | `extra/librewolf-chrome` |
 | YouTube | Enhancer for YouTube (extensión de LibreWolf) con CSS y paleta de matugen | `config/matugen/templates/youtube-enhancer*` |
 | Mensajería | ZapZap (WhatsApp) | `extra/zapzap` |
-| Música | tidal-hifi (tema + navegación con flechas) y DeaDBeeF: los dos que sigue el módulo de música de la barra | `config/tidal-hifi/{themes,userscripts}` |
+| Música | tidal-hifi (tema + navegación con flechas), Spotify (Spicetify, tema `Matugen`) y DeaDBeeF: los tres que sigue el módulo de música de la barra | `config/tidal-hifi/{themes,userscripts}`, `config/spicetify` |
 | Editor | VS Code (tema matugen), Neovim (+ kickstart con `vk`), nano | `extra/vscode-matugen-theme`, `config/Code/User/settings.json`, `config/nvim`, `config/nvim-kickstart`, `home/.nanorc` |
 | Steam | Millennium con tema `matugen` | `config/steam-theme`, `config/millennium`, `extra/steam-millennium-theme` |
 | Minecraft | PrismLauncher (tema matugen) | `extra/prismlauncher-theme` |
@@ -94,8 +95,6 @@ Todo lo de esta tabla está instalado en esta PC; los paquetes exactos están en
 | Git | git, GitHub CLI (`gh`) | `home/.gitconfig` |
 
 **Discord:** Vesktop (`config/vesktop`), con el tema de matugen activo; viene en `packages/deps.txt`.
-**Con tema pero sin instalar en esta PC:** Spicetify (`config/spicetify`). Matugen le genera el tema, pero no
-figura en `packages/` (Spotify sí, sin Spicetify); instalalo aparte si lo querés.
 
 ---
 
@@ -107,7 +106,8 @@ figura en `packages/` (Spotify sí, sin Spicetify); instalalo aparte si lo quer�
 2. `matugen image --source-color-index 0 <imagen>` pone el fondo (vía awww, con transición) y renderiza todos los
    templates de `config/matugen/templates/` según `config/matugen/config.toml`.
 3. Los `post_hook` de matugen recargan lo instantáneo: waybar (SIGUSR2), kitty (SIGUSR1), cava, cursor `Matu`
-   (`build.py --apply`), prompt de oh-my-posh, colores de Qalculate y tema de Steam (`steam-theme/build.sh`).
+   (`build.py --apply`), prompt de oh-my-posh, colores de Qalculate, tema de Steam (`steam-theme/build.sh`) y
+   Spotify (`spicetify/refresh.sh`: `spicetify refresh`, y el `theme.js` del tema lo recolorea sin reiniciarlo).
 4. `matugen/scripts/theme-reload.sh` (en segundo plano) hace el resto (log en `$XDG_RUNTIME_DIR/theme-reload.log`):
    - **En vivo:** GTK3 (alterna el tema `Matugen-a` ↔ `Matugen-b` para que nemo/waybar relean los colores), btop
      (SIGUSR2), swaync (`swaync-client -rs`), íconos de wlogout (`tint-icons.sh`). VS Code y Vesktop vigilan sus
@@ -133,7 +133,7 @@ figura en `packages/` (Spotify sí, sin Spicetify); instalalo aparte si lo quer�
 | `gtk-colors.css` | `~/.config/gtk-3.0/colors.css`, `~/.config/gtk-4.0/colors.css` | toggle Matugen-a/b (GTK3); GTK4 al reiniciar la app |
 | `rofi-colors.rasi` | `~/.config/rofi/colors.rasi` (incluye el gradiente y colores "glass") | próxima apertura |
 | `matugen-cava` | `~/.config/cava/config` | SIGUSR1 |
-| `spotify-colors.ini` | `~/.config/spicetify/Themes/text/color.ini` | — |
+| `spotify-colors.ini` | `~/.config/spicetify/Themes/Matugen/color.ini` | `spicetify refresh` + `theme.js` (en vivo) |
 | `midnight-discord.css` | `~/.config/vesktop/themes/matugen.css` | Vesktop vigila el archivo |
 | `firefox-userChrome.css` / `firefox-userContent.css` | `<perfil LibreWolf>/chrome/` | reinicio de LibreWolf |
 | `youtube-enhancer.css` / `youtube-enhancer-colors.json` | `~/.config/youtube-enhancer/` → storage de Enhancer for YouTube | reinicio de LibreWolf |
@@ -196,8 +196,8 @@ figura en `packages/` (Spotify sí, sin Spicetify); instalalo aparte si lo quer�
   - Indicador de idioma del teclado (`hyprland/language#kb` en `UserModules`): muestra `󰌌 US` / `󰌌 LA`, se
     actualiza solo con `SUPER+Space` y al hacer click cambia de idioma (mismo `SwitchLayout.sh`, con notificación).
     Va en `modules-right` de `config`, que es local por máquina: en la laptop hay que agregarlo a mano.
-  - **Música** (`custom/music`, `scripts/music*.{py,sh}`): un ícono 󰝚 que **solo** sigue a tidal-hifi y DeaDBeeF
-    (MPRIS con lista blanca vía libplayerctl; ignora navegadores, ZapZap y el `chromium.instanceN` de Electron).
+  - **Música** (`custom/music`, `scripts/music*.{py,sh}`): un ícono 󰝚 que **solo** sigue a tidal-hifi, Spotify y
+    DeaDBeeF (MPRIS con lista blanca vía libplayerctl; ignora navegadores, ZapZap y el `chromium.instanceN` de Electron).
     Color del tema mientras suena, apagado en pausa. Click = mini menú (`music-popup.py`, GTK3 + layer-shell):
     carátula, título/artista/álbum, barra de progreso (click/arrastre para saltar), anterior/pausa/siguiente,
     botón para alternar reproductor y slider de volumen (el mismo que la rueda; con la rueda encima usa los mismos pasos); se cierra al alejar el mouse o con otro click.
@@ -207,7 +207,8 @@ figura en `packages/` (Spotify sí, sin Spicetify); instalalo aparte si lo quer�
     mezclador de pavucontrol; ni el del sistema ni el slider interno del reproductor, que queda independiente;
     WirePlumber lo recuerda por app). Pasos de 1 % hasta 10, 2 % hasta 30 y 5 % después; el tooltip muestra el
     nivel. Chromium cierra el stream de tidal-hifi ~12 s después de pausar: mientras tanto el slider queda
-    deshabilitado y la rueda no hace nada. Muestra el último reproductor que empezó a sonar.
+    deshabilitado y la rueda no hace nada (Spotify mantiene su stream en pausa). Muestra el último reproductor que
+    empezó a sonar; con más de uno abierto, 󰓡 en el menú o el click del medio pasan al siguiente.
     El menú abierto recarga sus colores en vivo si cambia `colors.css` (Super+W).
     En esta PC hay uno por barra (`custom/music#dp3` / `#hdmi`, el argumento resalta solo el ícono del monitor
     con el menú abierto); en otra máquina agregá `"custom/music"` al principio de `modules-right` de `config`.
@@ -278,9 +279,18 @@ figura en `packages/` (Spotify sí, sin Spicetify); instalalo aparte si lo quer�
   Necesita **Millennium ≥ 3.7** (paquete `millennium` de AUR, que se compila): desde noviembre de 2026 Steam usa el
   cliente de 64 bits (`steamrt64`) y las versiones anteriores —y `millennium-bin`, que todavía trae solo las
   librerías de 32 bits— no cargan, así que Steam queda con sus colores originales.
+- **Spotify (Spicetify):** tema propio `config/spicetify/Themes/Matugen`. `color.ini` (template de matugen) da las
+  superficies de Material (surface / container / container_high) y `user.css` cambia el verde de Spotify por el
+  `primary` del fondo (botones de play con el ícono en `on_primary`, barras de progreso y volumen, toggles), con
+  menús redondeados y scrollbars finas. Al cambiar el fondo, `refresh.sh` corre `spicetify refresh` y el `theme.js`
+  del tema vuelve a pedir `colors.css`/`user.css` cada 2,5 s y los re-enlaza si cambiaron: Spotify se recolorea
+  **sin reiniciarse** (ni cortar la música). Spicetify necesita escribir en `/opt/spotify`: en vez del `chmod a+wr`
+  de su documentación, `spotify-perms.sh` le da permiso (ACL) solo al usuario, y un hook de pacman
+  (`spicetify-matugen.hook`) lo vuelve a aplicar cada vez que se actualiza Spotify (la actualización lo deja de
+  fábrica). La primera vez: `~/.config/spicetify/setup.sh` (lo corre `install.sh`).
 - **Vesktop:** paleta de matugen sobre el layout de midnight-discord (`themes/lib/midnight-fixed.css` tiene los nombres
   de clase nuevos de Discord).
-- **tidal-hifi, ZapZap, PrismLauncher, VS Code, btop, cava, Qalculate, kitty, Spicetify:** ver la tabla de templates.
+- **tidal-hifi, ZapZap, PrismLauncher, VS Code, btop, cava, Qalculate, kitty:** ver la tabla de templates.
 
 ## Cursor, GTK, fuentes y shell
 - **Cursor `Matu`:** generado por `hypr/scripts/cursor/build.py` (formas redondeadas, cuerpo oscuro, acentos en

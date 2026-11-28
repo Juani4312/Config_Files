@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prueba de punta a punta de install.sh + revert.sh SIN tocar el sistema:
 # copia el repo a un directorio temporal (así los backups de la prueba no quedan en backups/), usa un HOME
-# vacío y stubs de sudo/systemctl/dconf/udevadm/hyprctl. No necesita red ni sudo.
+# vacío y stubs de sudo/systemctl/dconf/udevadm/hyprctl/spicetify. No necesita red ni sudo.
 # Verifica: install -y anda; conserva el historial de qalculate; deja waybar/style.css como symlink;
 # borra los OBSOLETE_FILES; una segunda corrida no cambia nada más; revert de las dos deja el HOME como estaba.
 # Uso: tests/install-e2e.sh
@@ -11,7 +11,7 @@ W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 fail() { echo "FALLA: $*"; exit 1; }
 
 mkdir -p "$W/stubs" "$W/repo" "$W/home/.config/qalculate"
-for c in sudo dconf udevadm; do printf '#!/bin/sh\nexit 0\n' > "$W/stubs/$c"; done
+for c in sudo dconf udevadm spicetify; do printf '#!/bin/sh\nexit 0\n' > "$W/stubs/$c"; done
 printf '#!/bin/sh\ncase "$*" in *is-enabled*) exit 1;; esac\nexit 0\n' > "$W/stubs/systemctl"
 printf '#!/bin/sh\nexit 1\n' > "$W/stubs/hyprctl"   # como en una TTY sin Hyprland
 chmod +x "$W"/stubs/*
