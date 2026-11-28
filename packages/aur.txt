@@ -10,8 +10,6 @@ dbvis
 deadbeef
 freac
 google-chrome
-librewolf-bin
-librewolf-bin-debug
 millennium
 neofetch
 nuclear-player-bin
@@ -37,7 +35,6 @@ ventoy-bin
 visual-studio-code-bin
 whitesur-icon-theme
 wivrn-dashboard
-wivrn-server
 wlogout
 xrizer
 yay

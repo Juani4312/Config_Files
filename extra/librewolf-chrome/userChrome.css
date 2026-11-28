@@ -3,20 +3,20 @@
 * Generated with Matugen
 */
 :root {
-  --md-bg: #101417;
-  --md-bg-low: #181c20;
-  --md-container: #1c2024;
-  --md-container-high: #262a2e;
-  --md-container-highest: #313539;
-  --md-fg: #dfe3e7;
-  --md-fg-variant: #c1c7ce;
-  --md-primary: #93cdf6;
-  --md-on-primary: #00344d;
-  --md-primary-container: #004c6d;
-  --md-on-primary-container: #c8e6ff;
-  --md-secondary-container: #384956;
-  --md-outline: #8b9198;
-  --md-outline-variant: #41484d;
+  --md-bg: #19120c;
+  --md-bg-low: #211a14;
+  --md-container: #251e17;
+  --md-container-high: #302921;
+  --md-container-highest: #3b332c;
+  --md-fg: #eee0d5;
+  --md-fg-variant: #d4c4b5;
+  --md-primary: #faba73;
+  --md-on-primary: #482900;
+  --md-primary-container: #673d00;
+  --md-on-primary-container: #ffddbb;
+  --md-secondary-container: #58432c;
+  --md-outline: #9d8e81;
+  --md-outline-variant: #50453a;
   --md-radius: 12px;
 
   /* Variables nativas de Firefox */

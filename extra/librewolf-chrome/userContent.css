@@ -4,64 +4,64 @@
 */
 @-moz-document url(about:home), url(about:newtab), url(about:privatebrowsing), url(about:blank) {
   :root {
-    --newtab-background-color: #101417 !important;
-    --newtab-background-color-secondary: #1c2024 !important;
-    --newtab-text-primary-color: #dfe3e7 !important;
-    --newtab-text-secondary-color: #c1c7ce !important;
-    --newtab-primary-action-background: #93cdf6 !important;
-    --newtab-border-color: #41484d !important;
-    --in-content-page-background: #101417 !important;
-    --in-content-page-color: #dfe3e7 !important;
+    --newtab-background-color: #19120c !important;
+    --newtab-background-color-secondary: #251e17 !important;
+    --newtab-text-primary-color: #eee0d5 !important;
+    --newtab-text-secondary-color: #d4c4b5 !important;
+    --newtab-primary-action-background: #faba73 !important;
+    --newtab-border-color: #50453a !important;
+    --in-content-page-background: #19120c !important;
+    --in-content-page-color: #eee0d5 !important;
   }
 
   body {
-    background-color: #101417 !important;
-    color: #dfe3e7 !important;
+    background-color: #19120c !important;
+    color: #eee0d5 !important;
   }
 
   .search-handoff-button,
   .search-wrapper input {
-    background-color: #181c20 !important;
-    color: #dfe3e7 !important;
-    border: 1px solid #41484d !important;
+    background-color: #211a14 !important;
+    color: #eee0d5 !important;
+    border: 1px solid #50453a !important;
     border-radius: 12px !important;
     box-shadow: none !important;
   }
 
   .top-site-outer .tile {
-    background-color: #1c2024 !important;
+    background-color: #251e17 !important;
     border-radius: 14px !important;
     box-shadow: none !important;
   }
 
   .top-site-outer:hover .tile,
   .top-site-outer:focus .tile {
-    background-color: #004c6d !important;
+    background-color: #673d00 !important;
   }
 
   .top-site-outer .title,
   .top-site-outer .title span {
-    color: #c1c7ce !important;
+    color: #d4c4b5 !important;
   }
 }
 
 /* Páginas internas (about:preferences, about:addons, etc.) */
 @-moz-document regexp("^about:(?!blank|home|newtab|privatebrowsing).*") {
   :root {
-    --in-content-page-background: #101417 !important;
-    --in-content-page-color: #dfe3e7 !important;
-    --in-content-box-background: #1c2024 !important;
-    --in-content-box-border-color: #41484d !important;
-    --in-content-primary-button-background: #93cdf6 !important;
-    --in-content-primary-button-text-color: #00344d !important;
-    --in-content-accent-color: #93cdf6 !important;
-    --in-content-border-color: #8b9198 !important;
-    --in-content-text-color: #dfe3e7 !important;
+    --in-content-page-background: #19120c !important;
+    --in-content-page-color: #eee0d5 !important;
+    --in-content-box-background: #251e17 !important;
+    --in-content-box-border-color: #50453a !important;
+    --in-content-primary-button-background: #faba73 !important;
+    --in-content-primary-button-text-color: #482900 !important;
+    --in-content-accent-color: #faba73 !important;
+    --in-content-border-color: #9d8e81 !important;
+    --in-content-text-color: #eee0d5 !important;
   }
 }
 
 /* Scrollbars finas */
 :root {
-  scrollbar-color: #8b9198 transparent !important;
+  scrollbar-color: #9d8e81 transparent !important;
   scrollbar-width: thin !important;
 }

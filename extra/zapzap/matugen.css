@@ -6,26 +6,26 @@
    ============================================= */
 
 :root {
-    --sys-bg-deep: #0a0f12;
-    --sys-bg-0:    #101417;
-    --sys-bg-1:    #181c20;
-    --sys-bg-2:    #262a2e;
-    --sys-bg-3:    #313539;
-    --sys-border:  #41484d;
-    --sys-fg:      #dfe3e7;
-    --sys-fg-1:    #b7c9d8;
-    --sys-fg-2:    #c1c7ce;
-    --sys-muted:   #8b9198;
-    --sys-accent:  #93cdf6;
-    --sys-accent-h:#c8e6ff;
-    --sys-accent-d:#004c6d;
-    --sys-out:     #004c6d;
+    --sys-bg-deep: #130d07;
+    --sys-bg-0:    #19120c;
+    --sys-bg-1:    #211a14;
+    --sys-bg-2:    #302921;
+    --sys-bg-3:    #3b332c;
+    --sys-border:  #50453a;
+    --sys-fg:      #eee0d5;
+    --sys-fg-1:    #e0c1a3;
+    --sys-fg-2:    #d4c4b5;
+    --sys-muted:   #9d8e81;
+    --sys-accent:  #faba73;
+    --sys-accent-h:#ffddbb;
+    --sys-accent-d:#673d00;
+    --sys-out:     #673d00;
     --sys-red:     #ffb4ab;
     --sys-green:   oklch(70% 0.11 150);
-    --sys-yellow:  #cdc0e9;
-    --sys-blue:    #93cdf6;
-    --sys-sel-bg:  #00344d;
-    --sys-sel-fg:  #93cdf6;
+    --sys-yellow:  #becc9c;
+    --sys-blue:    #faba73;
+    --sys-sel-bg:  #482900;
+    --sys-sel-fg:  #faba73;
 }
 
 :root, :root * {
@@ -160,27 +160,27 @@
 
 /* rampas de WhatsApp (verde -> primary, grises -> superficies) */
 :root, :root * {
-    --WDS-neutral-gray-1000: #0a0f12 !important;
-    --WDS-neutral-gray-900: #101417 !important;
-    --WDS-neutral-gray-850: #181c20 !important;
-    --WDS-neutral-gray-800: #262a2e !important;
-    --WDS-neutral-gray-700: #41484d !important;
-    --WDS-neutral-gray-500: #8b9198 !important;
-    --WDS-neutral-gray-400: #c1c7ce !important;
-    --WDS-neutral-gray-300: #c1c7ce !important;
-    --WDS-neutral-gray-100: #dfe3e7 !important;
-    --WDS-neutral-gray-75: #dfe3e7 !important;
-    --WDS-neutral-gray-50: #dfe3e7 !important;
-    --WDS-green-100: #c8e6ff !important;
-    --WDS-green-200: #c8e6ff !important;
-    --WDS-green-300: #93cdf6 !important;
-    --WDS-green-400: #93cdf6 !important;
-    --WDS-green-450: #93cdf6 !important;
-    --WDS-green-500: #93cdf6 !important;
-    --WDS-green-600: #236488 !important;
-    --WDS-green-700: #c8e6ff !important;
-    --WDS-green-750: #004c6d !important;
-    --WDS-green-800: #384956 !important;
+    --WDS-neutral-gray-1000: #130d07 !important;
+    --WDS-neutral-gray-900: #19120c !important;
+    --WDS-neutral-gray-850: #211a14 !important;
+    --WDS-neutral-gray-800: #302921 !important;
+    --WDS-neutral-gray-700: #50453a !important;
+    --WDS-neutral-gray-500: #9d8e81 !important;
+    --WDS-neutral-gray-400: #d4c4b5 !important;
+    --WDS-neutral-gray-300: #d4c4b5 !important;
+    --WDS-neutral-gray-100: #eee0d5 !important;
+    --WDS-neutral-gray-75: #eee0d5 !important;
+    --WDS-neutral-gray-50: #eee0d5 !important;
+    --WDS-green-100: #ffddbb !important;
+    --WDS-green-200: #ffddbb !important;
+    --WDS-green-300: #faba73 !important;
+    --WDS-green-400: #faba73 !important;
+    --WDS-green-450: #faba73 !important;
+    --WDS-green-500: #faba73 !important;
+    --WDS-green-600: #845416 !important;
+    --WDS-green-700: #ffddbb !important;
+    --WDS-green-750: #673d00 !important;
+    --WDS-green-800: #58432c !important;
 }
 
 /* Chat wallpaper: WhatsApp sets the user-picked color inline on #main */

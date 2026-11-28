@@ -1,21 +1,21 @@
 /* Tidal-hifi theme — generated with Matugen (based on bundled Gruvbox.css) */
 html {
-  --sidebar-background: #1c2024;
-  --sidebar-hover-background: #353a3d;
-  --sidebar-menu-top-text: #c1c7ce;
-  --sidebar-menu-playlist-text: #c1c7ce;
-  --search-background: #1c2024;
-  --main-background: #101417;
-  --main-navigation-control-background: #1c2024;
-  --main-feed-button-background: #1c2024;
-  --player-control-background: #262a2e;
-  --player-control-active-button: #93cdf6;
-  --player-progress-bar: #93cdf6;
-  --indicator-hifi-background: #cdc0e9;
-  --indicator-hifi-span: #1c2024;
+  --sidebar-background: #251e17;
+  --sidebar-hover-background: #403830;
+  --sidebar-menu-top-text: #d4c4b5;
+  --sidebar-menu-playlist-text: #d4c4b5;
+  --search-background: #251e17;
+  --main-background: #19120c;
+  --main-navigation-control-background: #251e17;
+  --main-feed-button-background: #251e17;
+  --player-control-background: #302921;
+  --player-control-active-button: #faba73;
+  --player-progress-bar: #faba73;
+  --indicator-hifi-background: #becc9c;
+  --indicator-hifi-span: #251e17;
   --player-control-favorite: #ffb4ab;
-  --search-dialog-background: #262a2e;
-  --right-queue-background: #1c2024;
+  --search-dialog-background: #302921;
+  --right-queue-background: #251e17;
   --market-divider-fill-color: transparent;
   --market-header-divider-color: transparent;
   --market-core-divider-10-color: transparent;
@@ -27,47 +27,47 @@ html {
 }
 
 #sidebar {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [class*=_sidebarWrapper_] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 #sidebar [class*=_header_] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [class*=_navigationItem_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 [class*=_navigationItem_]:hover {
-  background-color: #353a3d;
-  color: #dfe3e7;
+  background-color: #403830;
+  color: #eee0d5;
 }
 [class*=_navigationItem_][data-status=active], [class*=_navigationItem_][aria-current=page] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_contentItem_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
   transition: background-color 0.15s ease;
 }
 [class*=_contentItem_]:hover {
-  background-color: #353a3d;
-  color: #b7c9d8;
+  background-color: #403830;
+  color: #e0c1a3;
 }
 [class*=_contentItem_][data-status=active] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=_collectionWrapper_] {
-  border-color: #262a2e;
+  border-color: #302921;
 }
 
 [class*=_fixedNavigation_] {
-  border-color: #262a2e;
+  border-color: #302921;
 }
 
 #sidebar ::-webkit-scrollbar {
@@ -75,7 +75,7 @@ html {
 }
 
 #sidebar ::-webkit-scrollbar-thumb {
-  background-color: #353a3d;
+  background-color: #403830;
   border-radius: 3px;
 }
 
@@ -84,190 +84,190 @@ html {
 }
 
 [class*=_actionButton_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_actionButton_]:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 
 #mainHeader {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [data-test=header] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [data-test=navigation-arrows] button {
-  color: #c1c7ce;
-  background-color: #1c2024;
-  border-color: #262a2e;
+  color: #d4c4b5;
+  background-color: #251e17;
+  border-color: #302921;
 }
 [data-test=navigation-arrows] button:hover {
-  background-color: #353a3d;
-  color: #dfe3e7;
+  background-color: #403830;
+  color: #eee0d5;
 }
 [data-test=navigation-arrows] button:disabled {
-  color: #41484d;
+  color: #50453a;
 }
 
 [class*=_logo_][href="/"] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_buttonContainer_] button {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_buttonContainer_] button:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_searchField_][class*=_searchField_] {
-  background-color: #1c2024;
-  color: #dfe3e7;
+  background-color: #251e17;
+  color: #eee0d5;
   border-color: transparent;
   border-radius: 8px;
 }
 [class*=_searchField_][class*=_searchField_]::placeholder {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_searchField_][class*=_searchField_]:focus {
-  border-color: #41484d;
-  background-color: #262a2e;
+  border-color: #50453a;
+  background-color: #302921;
 }
 
 input[class*=_searchField_] {
-  background-color: #1c2024;
-  color: #dfe3e7;
+  background-color: #251e17;
+  color: #eee0d5;
   border-color: transparent;
   border-radius: 8px;
 }
 input[class*=_searchField_]::placeholder {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 input[class*=_searchField_]:focus {
-  border-color: #41484d;
-  background-color: #262a2e;
+  border-color: #50453a;
+  background-color: #302921;
 }
 
 [class*=_searchFieldWithPopover_] [class*=_container_] {
-  background-color: #1c2024;
+  background-color: #251e17;
   border-color: transparent;
   border-radius: 8px;
 }
 [class*=_searchFieldWithPopover_] [class*=_container_]:focus-within {
-  border-color: #41484d;
-  background-color: #262a2e;
+  border-color: #50453a;
+  background-color: #302921;
 }
 
 [class*=_searchFieldFilter_] {
-  background-color: #262a2e;
-  color: #dfe3e7;
-  border-color: #41484d;
+  background-color: #302921;
+  color: #eee0d5;
+  border-color: #50453a;
 }
 
 #main {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_mainContainer_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_containerRow_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 [class*=_containerRow_]:hover {
-  background-color: #101417 !important;
+  background-color: #19120c !important;
 }
 
 .mainContent {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_headerContainer_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_dataContainer_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_detailContainer_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_actionContainer_] button:hover {
-  background-color: #353a3d;
-  color: #dfe3e7;
+  background-color: #403830;
+  color: #eee0d5;
 }
 
 [id^=footerPlayer] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [class*=_footerPlayerWrapper_] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [class*=_controlWrapper_] {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 
 [class*=_mediaControlButtons_] button {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_mediaControlButtons_] button:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 [class*=_mediaControlButtons_] button[data-status=playing], [class*=_mediaControlButtons_] button[aria-pressed=true] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=_progressBar_] [class*=_progressBarFill_] {
-  background-color: #93cdf6;
+  background-color: #faba73;
 }
 
 [class*=_volume_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_volume_]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_trackListWrapper_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_tracklistHeaderContainer_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_trackRow_] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [class*=_trackRow_]:hover {
-  background-color: #353a3d;
-  color: #dfe3e7;
+  background-color: #403830;
+  color: #eee0d5;
 }
 [class*=_trackRow_][data-status=playing] {
-  color: #93cdf6;
-  background-color: #262a2e;
+  color: #faba73;
+  background-color: #302921;
 }
 
 [class*=_mediaPlayerControls_] button {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_mediaPlayerControls_] button:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 [class*=_mediaPlayerControls_] button[data-status=playing] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=_favoriteButton_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_favoriteButton_]:hover {
   color: #ffb4ab;
@@ -277,38 +277,38 @@ input[class*=_searchField_]:focus {
 }
 
 [class*=_feedModule_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 [class*=_feedModule_]:hover {
-  background-color: #101417 !important;
+  background-color: #19120c !important;
 }
 
 [class*=_cardContainer_] {
-  background-color: #101417;
+  background-color: #19120c;
   transition: background-color 0.15s ease;
 }
 [class*=_cardContainer_]:hover {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 
 [class*=_feedTitle_] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_subtitle_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=_container_][class*=_header_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_stickyHeader_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=_sectionHeader_] {
-  background-color: #101417 !important;
+  background-color: #19120c !important;
 }
 
 #main [class*=_header_] {
@@ -316,136 +316,136 @@ input[class*=_searchField_]:focus {
 }
 
 [class*=_header_] [class*=_marketText_] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_headerColumn_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=_overline_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=_feedItem_],
 [class*=_feedCard_] {
-  background-color: #262a2e;
-  border-color: #262a2e;
+  background-color: #302921;
+  border-color: #302921;
 }
 
 [class*=_textContainer_] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_filter_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 a {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 ::selection {
-  background-color: #262a2e;
-  color: #dfe3e7;
+  background-color: #302921;
+  color: #eee0d5;
 }
 
 [class*=_queueWrapper_] {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 
 [class*=_modal_],
 [class*=_dialog_] {
-  background-color: #262a2e;
-  color: #dfe3e7;
+  background-color: #302921;
+  color: #eee0d5;
 }
 
 [class*=_contextMenuWrapper_] {
-  background-color: #262a2e;
-  border-color: #41484d;
+  background-color: #302921;
+  border-color: #50453a;
 }
 
 [class*=_contextMenuItem_] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [class*=_contextMenuItem_]:hover {
-  background-color: #353a3d;
-  color: #dfe3e7;
+  background-color: #403830;
+  color: #eee0d5;
 }
 
 #footerPlayer,
 [data-test=footer-player] {
-  background-color: #1c2024;
-  border-top: 1px solid #262a2e;
+  background-color: #251e17;
+  border-top: 1px solid #302921;
 }
 
 #footerPlayer [class*=_leftColumn_] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 #footerPlayer [class*=_leftColumn_] a {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 #footerPlayer [class*=_leftColumn_] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [data-test=footer-track-title] a {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 [data-test=footer-track-title] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 #footerPlayer [class*=_descriptionText_] a {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 #footerPlayer [class*=_descriptionText_] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=_playingFrom_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_playingFrom_] a {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 #playbackControlBar button,
 [data-test=play-controls] button {
-  color: #c1c7ce;
+  color: #d4c4b5;
   transition: color 0.15s ease;
 }
 #playbackControlBar button:hover,
 [data-test=play-controls] button:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 #playbackControlBar button.withBackground[aria-checked=true],
 [data-test=play-controls] button.withBackground[aria-checked=true] {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 #playbackControlBar button.withBackground[aria-checked=true] path,
 [data-test=play-controls] button.withBackground[aria-checked=true] path {
-  fill: #93cdf6;
+  fill: #faba73;
 }
 
 [class*=_playbackButton_] button {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 #progressBar,
 [data-test=progress-bar] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=_progressBarWrapper_] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=_indicator_][class*=_fillingBlock_] {
-  background-color: #93cdf6;
+  background-color: #faba73;
 }
 
 [data-test=footer-favorite-button][aria-checked=true] svg,
@@ -456,9 +456,9 @@ a:hover {
 [data-test=now-playing],
 #nowPlaying,
 [class*=_nowPlayingContainer_] {
-  background-color: #101417 !important;
+  background-color: #19120c !important;
   background-image: none !important;
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_innerContainer_] {
@@ -471,41 +471,41 @@ a:hover {
 }
 
 [class*=_playingFrom_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_playingFrom_] a {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 [class*=_playingFrom_] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=_baseButton_][data-test=close-now-playing],
 [class*=_baseButton_][data-test=request-fullscreen],
 [class*=_closeButton_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
   background-color: transparent;
 }
 [class*=_baseButton_][data-test=close-now-playing]:hover,
 [class*=_baseButton_][data-test=request-fullscreen]:hover,
 [class*=_closeButton_]:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 [class*=_baseButton_][data-test=close-now-playing] span,
 [class*=_baseButton_][data-test=request-fullscreen] span,
 [class*=_closeButton_] span {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 
 [class*=_leftColumn_][class*=_albumMediaQueries_],
 [class*=_leftColumn_] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 .overlay[class*=_albumImageOverlay_],
 [class*=_albumImageOverlay_] {
-  color: #dfe3e7;
+  color: #eee0d5;
   background-color: rgba(0, 0, 0, 0.5);
 }
 
@@ -514,49 +514,49 @@ a:hover {
 }
 
 [data-test=now-playing-track-title] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_artistNameColor_] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [class*=_artistNameColor_]:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=_subTitleText_] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [class*=_subTitleText_] a {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [class*=_subTitleText_] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=_buttonsContainer_] [data-test=now-playing-favorite-button],
 [class*=_buttonsContainer_] [data-test=now-playing-context-menu] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_buttonsContainer_] [data-test=now-playing-favorite-button]:hover,
 [class*=_buttonsContainer_] [data-test=now-playing-context-menu]:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 
 [class*=_tabs_][class*=_tabItems_] {
   background-color: transparent;
-  border-color: #41484d;
+  border-color: #50453a;
 }
 
 [class*=_tabItem_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
   background-color: transparent;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 [class*=_tabItem_]:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 [class*=_tabItem_] span,
 [class*=_tabItem_] [data-wave-color] {
@@ -567,12 +567,12 @@ a:hover {
 }
 
 [class*=_tabItem_][class*=_activeTab_] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_tabPanelStyles_] {
   background-color: transparent;
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_playQueueTab_] {
@@ -585,35 +585,35 @@ a:hover {
 }
 
 [class*=_stickyHeader_] {
-  background-color: #101417;
-  color: #dfe3e7;
+  background-color: #19120c;
+  color: #eee0d5;
 }
 
 [class*=_groupTitle_] {
-  color: #dfe3e7;
+  color: #eee0d5;
   background-color: transparent;
 }
 [class*=_groupTitle_] a {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 [class*=_groupTitle_] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=_clearButton_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_clearButton_]:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 
 [data-test=playqueue-item] {
-  color: #b7c9d8;
+  color: #e0c1a3;
   background-color: transparent;
 }
 [data-test=playqueue-item]:hover {
-  background-color: #353a3d;
+  background-color: #403830;
 }
 
 [class*=_containerPriorityHistory_] {
@@ -624,52 +624,52 @@ a:hover {
 }
 
 [class*=_titleLink_] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 [class*=_titleLink_]:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=_textHigh_] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=_nowPlayingIconContainer_] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=_iconHigh_] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=_artistText_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_artistText_] a {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_artistText_] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=_titleArtistGroup_] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_actions_] button {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_actions_] button:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 
 [class*=_removeButton_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_removeButton_]:hover {
   color: #ffb4ab;
-  background-color: #353a3d;
+  background-color: #403830;
 }
 
 [class*=_nowPlayingCell_] {
@@ -677,7 +677,7 @@ a:hover {
 }
 
 [class*=_bottomGradient_] {
-  background: linear-gradient(transparent, #101417);
+  background: linear-gradient(transparent, #19120c);
 }
 
 [class*=_dropContainer_] {
@@ -686,24 +686,24 @@ a:hover {
 
 [class*=_suggestionsTab_] {
   background-color: transparent;
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_creditsTab_] {
   background-color: transparent;
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 [class*=_creditsTab_] [class*=_divider_] {
-  background-color: #262a2e !important;
+  background-color: #302921 !important;
 }
 
 [data-test=mp-toggle-now-playing],
 [class*=_toggleButton_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [data-test=mp-toggle-now-playing]:hover,
 [class*=_toggleButton_]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=_nowPlayingVisible_] {
@@ -715,17 +715,17 @@ a:hover {
 }
 
 [class*=_nowPlayingButton_] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=_nowPlayingButton_]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [data-test=playqueue-scroll]::-webkit-scrollbar {
   width: 6px;
 }
 [data-test=playqueue-scroll]::-webkit-scrollbar-thumb {
-  background-color: #353a3d;
+  background-color: #403830;
   border-radius: 3px;
 }
 [data-test=playqueue-scroll]::-webkit-scrollbar-track {
@@ -733,7 +733,7 @@ a:hover {
 }
 
 .os-theme-tidal .os-scrollbar-handle {
-  background-color: #353a3d;
+  background-color: #403830;
   border-radius: 3px;
 }
 .os-theme-tidal .os-scrollbar-track {
@@ -741,51 +741,51 @@ a:hover {
 }
 
 .settings-window {
-  --black: #101417;
-  --black-lighter: #1c2024;
-  --black-lightest: #262a2e;
-  --grey-darkest: #41484d;
-  --grey-darker: #353a3d;
-  --grey: #c1c7ce;
-  --white: #dfe3e7;
-  --tidal-blue: #cdc0e9;
+  --black: #19120c;
+  --black-lighter: #251e17;
+  --black-lightest: #302921;
+  --grey-darkest: #50453a;
+  --grey-darker: #403830;
+  --grey: #d4c4b5;
+  --white: #eee0d5;
+  --tidal-blue: #becc9c;
   --tidal-red: #ffb4ab;
-  color: #dfe3e7;
-  background: #101417;
+  color: #eee0d5;
+  background: #19120c;
   overflow: hidden;
 }
 
 .settings-window__wrapper {
-  background: #101417;
-  box-shadow: inset 0 0 2px 0 #1c2024;
+  background: #19120c;
+  box-shadow: inset 0 0 2px 0 #251e17;
 }
 
 .settings-window__close-button:hover {
-  background: #262a2e;
+  background: #302921;
 }
 
 .tabs__trigger + label {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 .tabs__trigger + label:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 .tabs__trigger:checked + label {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 .tabs__separator {
-  border-color: #41484d;
+  border-color: #50453a;
 }
 
 .settings input:checked + label {
-  border-bottom: 2px solid #93cdf6;
-  color: #93cdf6;
+  border-bottom: 2px solid #faba73;
+  color: #faba73;
 }
 
 .tabs__content::-webkit-scrollbar-thumb {
-  background-color: #353a3d;
+  background-color: #403830;
 }
 
 .group {
@@ -793,56 +793,56 @@ a:hover {
 }
 
 .group__title {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 .group__option {
-  background: #262a2e;
-  border-color: #262a2e;
+  background: #302921;
+  border-color: #302921;
 }
 
 .group__options-group {
-  background: #262a2e;
-  border-color: #262a2e;
+  background: #302921;
+  border-color: #302921;
 }
 .group__options-group .group__option {
-  border-bottom-color: #41484d;
+  border-bottom-color: #50453a;
 }
 
 .group__content h4 {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 .group__content p,
 .group__description p {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 
 .group__description .text-input {
-  border-bottom: solid 1px #41484d;
-  color: #dfe3e7;
+  border-bottom: solid 1px #50453a;
+  color: #eee0d5;
 }
 
 .group__description .text-input:focus {
-  border-color: #93cdf6;
-  color: #dfe3e7;
+  border-color: #faba73;
+  color: #eee0d5;
 }
 
 .text-input {
-  background-color: #41484d;
-  color: #dfe3e7;
-  border-color: #41484d;
+  background-color: #50453a;
+  color: #eee0d5;
+  border-color: #50453a;
 }
 .text-input::placeholder {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 .tags__tag {
-  background: #c8e6ff;
-  color: #101417;
+  background: #ffddbb;
+  color: #19120c;
 }
 .tags__tag:hover, .tags__tag:focus-within {
-  background: #93cdf6;
+  background: #faba73;
 }
 
 .tags__tag__text {
@@ -858,42 +858,42 @@ a:hover {
 }
 
 .button {
-  background: #262a2e;
-  color: #dfe3e7;
-  border-color: #41484d;
+  background: #302921;
+  color: #eee0d5;
+  border-color: #50453a;
 }
 .button:hover {
-  background: #41484d;
+  background: #50453a;
 }
 .button.primary {
-  background: #93cdf6;
-  color: #00344d;
+  background: #faba73;
+  color: #482900;
 }
 .button.primary:hover {
-  background: #c8e6ff;
+  background: #ffddbb;
 }
 
 .select-input {
-  background-color: #262a2e;
-  color: #dfe3e7;
-  border-color: #41484d;
+  background-color: #302921;
+  color: #eee0d5;
+  border-color: #50453a;
 }
 
 .select-input option {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 
 .select-input option:disabled {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 .hotkey-binding kbd {
-  background: #93cdf6;
-  color: #00344d;
+  background: #faba73;
+  color: #482900;
 }
 
 .hotkey-binding.editing {
-  background: #41484d;
+  background: #50453a;
 }
 
 .switch {
@@ -902,11 +902,11 @@ a:hover {
 }
 
 .switch input:checked + .switch__slider {
-  background-color: #93cdf6;
+  background-color: #faba73;
 }
 
 .switch input:checked + .switch__slider::before {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 .switch input:focus + .switch__slider {
@@ -914,209 +914,209 @@ a:hover {
 }
 
 .switch:has(:focus-visible) {
-  outline: 2px solid #93cdf6;
+  outline: 2px solid #faba73;
   outline-offset: 2px;
   border-radius: 40px;
 }
 
 .switch__slider {
-  background-color: #353a3d;
+  background-color: #403830;
 }
 
 .switch__slider::before {
-  background-color: #c1c7ce;
+  background-color: #d4c4b5;
 }
 
 .textarea {
-  background: #262a2e;
-  color: #b7c9d8;
-  border-color: #41484d;
+  background: #302921;
+  color: #e0c1a3;
+  border-color: #50453a;
 }
 
 .footer__note {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 .footer__button {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 
 .footer__button:hover {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 
 .external-link {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 .external-link:hover {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 
 .file-msg {
-  color: #cdc0e9 !important;
+  color: #becc9c !important;
 }
 
 [class*=sidebarWrapper] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 #sidebar [class*=header_] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [class*=logoWrapper] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [class*=logoButton],
 [data-test=sidebar-logo] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=versionBadge] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=submenu_] {
-  background-color: #262a2e;
-  border-color: #41484d;
+  background-color: #302921;
+  border-color: #50453a;
 }
 
 [class*=submenuItem] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=submenuItem]:hover {
-  background-color: #353a3d;
-  color: #dfe3e7;
+  background-color: #403830;
+  color: #eee0d5;
 }
 
 [class*=collapseButton],
 [data-test=sidebar-collapse],
 [data-test=sidebar-expand] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=collapseButton]:hover,
 [data-test=sidebar-collapse]:hover,
 [data-test=sidebar-expand]:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 
 [data-test=shortcut-list] [class*=shortcutItem] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [data-test=shortcut-list] [class*=shortcutItem]:hover {
-  background-color: #353a3d;
+  background-color: #403830;
 }
 [data-test=shortcut-list] [class*=textWrapper] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 
 [data-test=create-folder-or-playlist] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [data-test=create-folder-or-playlist]:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 
 [class*=logo_][class*=logoVisible] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [data-test=header-profile-menu-button],
 [class*=profileMenuButton] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [data-test=header-profile-menu-button]:hover,
 [class*=profileMenuButton]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=profilePicture] {
-  border-color: #262a2e;
+  border-color: #302921;
 }
 
 [class*=searchField] {
-  background-color: #1c2024;
-  color: #dfe3e7;
+  background-color: #251e17;
+  color: #eee0d5;
   border-color: transparent;
   border-radius: 8px;
 }
 [class*=searchField]::placeholder {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=searchField]:focus, [class*=searchField]:focus-within {
-  border-color: #41484d;
-  background-color: #262a2e;
+  border-color: #50453a;
+  background-color: #302921;
 }
 
 [class*=searchFieldWithPopover] [class*=container] {
-  background-color: #1c2024;
+  background-color: #251e17;
   border-color: transparent;
   border-radius: 8px;
 }
 [class*=searchFieldWithPopover] [class*=container]:focus-within {
-  border-color: #41484d;
-  background-color: #262a2e;
+  border-color: #50453a;
+  background-color: #302921;
 }
 
 [data-test=search-popover-container] {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 
 .mainContent {
-  color: #dfe3e7;
-  background-color: #101417;
+  color: #eee0d5;
+  background-color: #19120c;
 }
 
 [class*=pageHeader] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=feed_][data-test=home-page-feed],
 [class*=feed_] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [data-test=spotlight-banner] [class*=slide_] {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 [data-test=spotlight-banner] [class*=leftSection] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 [data-test=spotlight-banner] [class*=brandingTitle] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=cardContainer],
 [class*=card_] {
-  background-color: #101417;
+  background-color: #19120c;
   transition: background-color 0.15s ease;
 }
 [class*=cardContainer]:hover,
 [class*=card_]:hover {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 
 [class*=textContent] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=subtitle] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=description] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 
 [class*=headerTitleContainer] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=headerText] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=marketText] {
@@ -1125,63 +1125,63 @@ a:hover {
 
 [data-test=view-all-link],
 [class*=viewAllButton] {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 [data-test=view-all-link]:hover,
 [class*=viewAllButton]:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=overlay] [class*=playButton] {
-  background-color: #93cdf6;
-  color: #00344d;
+  background-color: #faba73;
+  color: #482900;
 }
 
 [class*=playButtonContainer] [class*=playButtonInner] {
-  background-color: #93cdf6;
+  background-color: #faba73;
 }
 
 [class*=headerContainer] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=detailContainer] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [class*=sortButton] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=sortButton]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=trackListWrapper] {
-  background-color: #101417;
+  background-color: #19120c;
 }
 
 [data-test=tracklist-row],
 [class*=trackRow_] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [data-test=tracklist-row]:hover,
 [class*=trackRow_]:hover {
-  background-color: #353a3d;
-  color: #dfe3e7;
+  background-color: #403830;
+  color: #eee0d5;
 }
 [data-test=tracklist-row][data-status=playing], [data-test=tracklist-row][data-test-is-playing=true],
 [class*=trackRow_][data-status=playing],
 [class*=trackRow_][data-test-is-playing=true] {
-  color: #93cdf6;
-  background-color: #262a2e;
+  color: #faba73;
+  background-color: #302921;
 }
 
 [class*=album] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 
 [class*=favoriteButton] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=favoriteButton]:hover {
   color: #ffb4ab;
@@ -1194,77 +1194,77 @@ a:hover {
 [class*=explicitBadge],
 [data-test=quality-badge-LOSSLESS],
 [class*=qualityBadgeContainer] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 #footerPlayer [class*=background_] {
-  background-color: #1c2024 !important;
+  background-color: #251e17 !important;
 }
 
 [class*=playerContent] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [data-test=track-info],
 [class*=trackInfo] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=artworkContainer],
 [data-test=player-details-toggle-now-playing] {
-  border-color: #262a2e;
+  border-color: #302921;
 }
 
 [class*=trackContent] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=titleArtistStack] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=titleContainer] a {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 [class*=titleContainer] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=artist_] [class*=item_],
 [class*=artist_] [class*=link_] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [class*=artist_] [class*=item_]:hover,
 [class*=artist_] [class*=link_]:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 [class*=playingFromText] a {
-  color: #cdc0e9;
+  color: #becc9c;
 }
 [class*=playingFromText] a:hover {
-  color: #c8e6ff;
+  color: #ffddbb;
 }
 
 #footerPlayer [class*=actions_] button {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 #footerPlayer [class*=actions_] button:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=blockButton] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=blockButton]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=contextMenuButton] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=contextMenuButton]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=centerSection] {
@@ -1273,98 +1273,98 @@ a:hover {
 
 #playbackControlBar button[aria-checked=true] path,
 [data-test=play-controls] button[aria-checked=true] path {
-  fill: #93cdf6;
+  fill: #faba73;
 }
 #playbackControlBar button.withBackground, #playbackControlBar button[class*=activeButton],
 [data-test=play-controls] button.withBackground,
 [data-test=play-controls] button[class*=activeButton] {
-  background-color: #262a2e;
+  background-color: #302921;
 }
 
 [class*=shuffleButton][aria-checked=true],
 [data-test=shuffle][aria-checked=true] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=repeatButton][aria-checked=true],
 [data-test=repeat][aria-checked=true] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [class*=skipButton] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=skipButton]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=playbackButton],
 [data-test=play-controls] [class*=playButtonInner] {
-  color: #dfe3e7;
+  color: #eee0d5;
   background-color: transparent;
 }
 
 [class*=scrubberRow] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=scrubberBar] {
-  background-color: #353a3d;
+  background-color: #403830;
 }
 
 [class*=scrubberTime],
 [class*=scrubberTimeText] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=fillingBlock][class*=indicator] {
-  background-color: #93cdf6;
+  background-color: #faba73;
 }
 
 [class*=fillingBlock][class*=range] {
-  background-color: #353a3d;
+  background-color: #403830;
 }
 
 [class*=knob] {
-  background-color: #93cdf6;
+  background-color: #faba73;
 }
 
 [class*=toolTip] {
-  background-color: #41484d;
-  color: #dfe3e7;
+  background-color: #50453a;
+  color: #eee0d5;
 }
 
 [class*=rightSection] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=utilityContainer] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=utilityButtons] button {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=utilityButtons] button:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [data-test=play-queue-button] {
-  color: #c1c7ce;
+  color: #d4c4b5;
   background-color: transparent !important;
 }
 [data-test=play-queue-button]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 [data-test=play-queue-button][aria-pressed=true] {
-  color: #93cdf6;
+  color: #faba73;
 }
 
 [data-test=volume] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [data-test=volume]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=sliderContainer] {
@@ -1372,20 +1372,20 @@ a:hover {
 }
 
 [class*=newNowPlaying] {
-  background-color: #101417 !important;
+  background-color: #19120c !important;
   background-image: none !important;
   --market-button-focus-ring-color: transparent;
-  --market-core-focus-ring-color: #93cdf6;
+  --market-core-focus-ring-color: #faba73;
 }
 
 [data-test=now-playing-similar-tracks] [class*=radioSection] [class*=card_] {
   background-color: transparent;
 }
 [data-test=now-playing-similar-tracks] [class*=radioSection] [class*=contentContainer] {
-  color: #b7c9d8;
+  color: #e0c1a3;
 }
 [data-test=now-playing-similar-tracks] [class*=radioSection] [class*=subtitle] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [data-test=now-playing-mixes-and-radio-header],
@@ -1401,8 +1401,8 @@ a:hover {
 }
 
 #playQueueSidebar {
-  background-color: #1c2024 !important;
-  background: #1c2024 !important;
+  background-color: #251e17 !important;
+  background: #251e17 !important;
   border: none !important;
   border-color: transparent !important;
   border-width: 0 !important;
@@ -1410,36 +1410,36 @@ a:hover {
   outline: none !important;
 }
 #playQueueSidebar > * {
-  background-color: #1c2024 !important;
+  background-color: #251e17 !important;
   border: none !important;
   box-shadow: none !important;
 }
 
 [class*=playQueueWrapper] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 
 [data-test=playqueue-header] {
-  background-color: #1c2024;
+  background-color: #251e17;
 }
 [data-test=playqueue-header] [class*=headerButton] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [data-test=playqueue-header] [class*=headerButton]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [data-test=playqueue-save-button],
 [data-test=playqueue-close-button] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [data-test=playqueue-save-button]:hover,
 [data-test=playqueue-close-button]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [data-test=playqueue-title] {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [class*=playQueueItemsContainer],
@@ -1452,71 +1452,71 @@ a:hover {
 }
 
 #playQueueSidebar [class*=stickyHeader] {
-  background-color: #1c2024;
-  color: #dfe3e7;
+  background-color: #251e17;
+  color: #eee0d5;
 }
 
 [data-test=playqueue-item] {
-  color: #b7c9d8;
+  color: #e0c1a3;
   background-color: transparent;
-  border-bottom: 1px solid #262a2e;
+  border-bottom: 1px solid #302921;
 }
 [data-test=playqueue-item]:hover {
-  background-color: #353a3d;
+  background-color: #403830;
 }
 [data-test=playqueue-item] img {
   border-radius: 4px;
 }
 [data-test=playqueue-item] [class*=artist] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [data-test=playqueue-item] [class*=duration] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 
 [class*=dragHandle] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=dragHandle]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 [data-test=playqueue-item] [class*=more],
 [data-test=playqueue-item] [class*=menu] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [data-test=playqueue-item] [class*=more]:hover,
 [data-test=playqueue-item] [class*=menu]:hover {
-  color: #dfe3e7;
+  color: #eee0d5;
 }
 
 #playQueueSidebar [class*=actions_] button {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 #playQueueSidebar [class*=actions_] button:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 
 [class*=removeButton],
 [data-test=remove-button] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=removeButton]:hover,
 [data-test=remove-button]:hover {
   color: #ffb4ab;
-  background-color: #353a3d;
+  background-color: #403830;
 }
 
 [class*=bottomGradient] {
-  background: linear-gradient(transparent, #1c2024);
+  background: linear-gradient(transparent, #251e17);
 }
 
 [data-test=playqueue-scroll]::-webkit-scrollbar {
   width: 6px;
 }
 [data-test=playqueue-scroll]::-webkit-scrollbar-thumb {
-  background-color: #353a3d;
+  background-color: #403830;
   border-radius: 3px;
 }
 [data-test=playqueue-scroll]::-webkit-scrollbar-track {
@@ -1524,80 +1524,80 @@ a:hover {
 }
 
 [class*=notificationWrapper] {
-  background-color: #262a2e;
-  color: #dfe3e7;
+  background-color: #302921;
+  color: #eee0d5;
 }
 
 [class*=marketButton][class*=primary] {
-  background-color: #93cdf6;
-  color: #00344d;
+  background-color: #faba73;
+  color: #482900;
 }
 [class*=marketButton][class*=primary]:hover {
   opacity: 0.9;
 }
 [class*=marketButton][class*=secondary] {
-  background-color: #262a2e;
-  color: #dfe3e7;
-  border-color: #41484d;
+  background-color: #302921;
+  color: #eee0d5;
+  border-color: #50453a;
 }
 [class*=marketButton][class*=secondary]:hover {
-  background-color: #353a3d;
+  background-color: #403830;
 }
 [class*=marketButton][class*=tertiary] {
-  color: #c1c7ce;
+  color: #d4c4b5;
 }
 [class*=marketButton][class*=tertiary]:hover {
-  color: #dfe3e7;
-  background-color: #353a3d;
+  color: #eee0d5;
+  background-color: #403830;
 }
 
 /* ---- tokens de TIDAL (market-core / wave-color) -> paleta matugen ----
    TIDAL pinta muchas superficies con estas variables (grises neutros y acento cian);
    se pisan en todos los elementos para que no queden grises sueltos. */
 * {
-  --market-core-surface-5-color: #0a0f12 !important;
-  --market-core-surface-10-color: #181c20 !important;
-  --market-core-surface-20-color: #1c2024 !important;
-  --market-core-surface-30-color: #262a2e !important;
+  --market-core-surface-5-color: #130d07 !important;
+  --market-core-surface-10-color: #211a14 !important;
+  --market-core-surface-20-color: #251e17 !important;
+  --market-core-surface-30-color: #302921 !important;
   --market-core-surface-overlay-color: rgba(0, 0, 0, 0.5) !important;
-  --frosted-glass-floating-surface: color-mix(in srgb, #1c2024, transparent 25%) !important;
-  --frosted-glass-surface: color-mix(in srgb, #262a2e, transparent 35%) !important;
+  --frosted-glass-floating-surface: color-mix(in srgb, #251e17, transparent 25%) !important;
+  --frosted-glass-surface: color-mix(in srgb, #302921, transparent 35%) !important;
   --frosted-glass-nav-surface: rgba(0, 0, 0, 0.5) !important;
 
-  --wave-color-solid-base-fill: #0a0f12 !important;
-  --wave-color-solid-base-bright: #181c20 !important;
-  --wave-color-solid-base-brighter: #262a2e !important;
-  --wave-color-solid-base-brightest: #313539 !important;
-  --wave-color-material-dark: color-mix(in srgb, #1c2024, transparent 50%) !important;
-  --wave-color-opacity-base-bright-thin: color-mix(in srgb, #181c20, transparent 80%) !important;
-  --wave-color-opacity-base-bright-thick: color-mix(in srgb, #181c20, transparent 40%) !important;
-  --wave-color-opacity-base-bright-ultra-thick: color-mix(in srgb, #181c20, transparent 20%) !important;
-  --wave-color-opacity-base-bright-transparent: #181c20 !important;
-  --wave-color-opacity-base-brighter-ultra-thick: color-mix(in srgb, #262a2e, transparent 20%) !important;
-  --wave-color-opacity-base-brightest-regular: color-mix(in srgb, #313539, transparent 60%) !important;
-  --wave-color-opacity-base-brightest-thin: color-mix(in srgb, #313539, transparent 80%) !important;
-  --wave-color-opacity-base-brightest-ultra-thin: color-mix(in srgb, #313539, transparent 90%) !important;
+  --wave-color-solid-base-fill: #130d07 !important;
+  --wave-color-solid-base-bright: #211a14 !important;
+  --wave-color-solid-base-brighter: #302921 !important;
+  --wave-color-solid-base-brightest: #3b332c !important;
+  --wave-color-material-dark: color-mix(in srgb, #251e17, transparent 50%) !important;
+  --wave-color-opacity-base-bright-thin: color-mix(in srgb, #211a14, transparent 80%) !important;
+  --wave-color-opacity-base-bright-thick: color-mix(in srgb, #211a14, transparent 40%) !important;
+  --wave-color-opacity-base-bright-ultra-thick: color-mix(in srgb, #211a14, transparent 20%) !important;
+  --wave-color-opacity-base-bright-transparent: #211a14 !important;
+  --wave-color-opacity-base-brighter-ultra-thick: color-mix(in srgb, #302921, transparent 20%) !important;
+  --wave-color-opacity-base-brightest-regular: color-mix(in srgb, #3b332c, transparent 60%) !important;
+  --wave-color-opacity-base-brightest-thin: color-mix(in srgb, #3b332c, transparent 80%) !important;
+  --wave-color-opacity-base-brightest-ultra-thin: color-mix(in srgb, #3b332c, transparent 90%) !important;
 
-  --wave-color-solid-contrast-dark: #dfe3e7 !important;
-  --wave-color-solid-contrast-darker: #c1c7ce !important;
-  --wave-color-solid-contrast-darkest: #8b9198 !important;
-  --wave-color-text-main: #dfe3e7 !important;
-  --wave-color-text-secondary: #c1c7ce !important;
-  --wave-color-text-tertiary: #8b9198 !important;
-  --wave-color-text-disabled: #41484d !important;
-  --wave-color-text-placeholder: #8b9198 !important;
-  --wave-color-text-link: #cdc0e9 !important;
+  --wave-color-solid-contrast-dark: #eee0d5 !important;
+  --wave-color-solid-contrast-darker: #d4c4b5 !important;
+  --wave-color-solid-contrast-darkest: #9d8e81 !important;
+  --wave-color-text-main: #eee0d5 !important;
+  --wave-color-text-secondary: #d4c4b5 !important;
+  --wave-color-text-tertiary: #9d8e81 !important;
+  --wave-color-text-disabled: #50453a !important;
+  --wave-color-text-placeholder: #9d8e81 !important;
+  --wave-color-text-link: #becc9c !important;
 
-  --wave-color-solid-accent-fill: #93cdf6 !important;
-  --wave-color-solid-accent-bright: #93cdf6 !important;
-  --wave-color-solid-accent-brighter: #c8e6ff !important;
-  --wave-color-solid-accent-dark: #236488 !important;
-  --wave-color-solid-accent-darker: #004c6d !important;
-  --wave-color-solid-accent-darkest: #00344d !important;
-  --wave-color-opacity-accent-fill-ultra-thin: color-mix(in srgb, #93cdf6, transparent 90%) !important;
-  --wave-color-opacity-accent-fill-thin: color-mix(in srgb, #93cdf6, transparent 80%) !important;
-  --wave-color-opacity-accent-fill-regular: color-mix(in srgb, #93cdf6, transparent 60%) !important;
-  --wave-color-opacity-accent-fill-ultra-thick: color-mix(in srgb, #93cdf6, transparent 20%) !important;
+  --wave-color-solid-accent-fill: #faba73 !important;
+  --wave-color-solid-accent-bright: #faba73 !important;
+  --wave-color-solid-accent-brighter: #ffddbb !important;
+  --wave-color-solid-accent-dark: #845416 !important;
+  --wave-color-solid-accent-darker: #673d00 !important;
+  --wave-color-solid-accent-darkest: #482900 !important;
+  --wave-color-opacity-accent-fill-ultra-thin: color-mix(in srgb, #faba73, transparent 90%) !important;
+  --wave-color-opacity-accent-fill-thin: color-mix(in srgb, #faba73, transparent 80%) !important;
+  --wave-color-opacity-accent-fill-regular: color-mix(in srgb, #faba73, transparent 60%) !important;
+  --wave-color-opacity-accent-fill-ultra-thick: color-mix(in srgb, #faba73, transparent 20%) !important;
 }
 
 /* barra inferior: oscura como las pastillas de waybar, sin gris */
@@ -1605,8 +1605,8 @@ a:hover {
 [data-test=footer-player],
 [id^=footerPlayer],
 [class*=_footerPlayerWrapper_] {
-  background-color: #0a0f12 !important;
-  border-top: 1px solid #41484d !important;
+  background-color: #130d07 !important;
+  border-top: 1px solid #50453a !important;
 }
 #footerPlayer [class*=_controlWrapper_] {
   background-color: transparent !important;
@@ -1614,16 +1614,16 @@ a:hover {
 
 /* rectangulos de albumes de la pantalla principal (shortcuts) */
 [class*=_shortcutItem_] {
-  background-color: #181c20 !important;
+  background-color: #211a14 !important;
   transition: background-color 0.2s ease;
 }
 [class*=_shortcutItem_]:hover {
-  background-color: #262a2e !important;
+  background-color: #302921 !important;
 }
 
 /* submenu del sidebar (Collection) */
 [class*=_submenu_] {
-  background-color: #262a2e !important;
+  background-color: #302921 !important;
 }
 /* TIDAL le pone una capa "frosted glass" encima con ::before/::after: es lo que se veia gris */
 #footerPlayer::before,
@@ -1639,9 +1639,9 @@ a:hover {
    Ademas el hero usa degradados fijos a #0c0c0c y las reglas genericas de arriba
    (_headerContainer_, _sectionHeader_, ...) dejaban rectangulos color surface encima. */
 [class*="_theme_"] {
-  --profile-background: #101417 !important;
-  --profile-foreground: #dfe3e7 !important;
-  background-color: #101417 !important;
+  --profile-background: #19120c !important;
+  --profile-foreground: #eee0d5 !important;
+  background-color: #19120c !important;
 }
 [class*="_theme_"] [class*="_headerContainer_"],
 [class*="_theme_"] [class*="_sectionHeader_"],
@@ -1655,11 +1655,11 @@ a:hover {
 }
 /* hero: degradado y fundido hacia surface en vez de #0c0c0c */
 [class*="_theme_"] [class*="_background_"] {
-  background-image: linear-gradient(color-mix(in srgb, #101417, transparent 60%) 0, #101417 100%) !important;
+  background-image: linear-gradient(color-mix(in srgb, #19120c, transparent 60%) 0, #19120c 100%) !important;
 }
 [class*="_theme_"] [class*="_background_"] [class*="_image_"]:not([class*="_mainImage_"])::before {
-  background-image: linear-gradient(180deg, color-mix(in srgb, #101417, transparent 30%) 0, #101417 100%), var(--img) !important;
+  background-image: linear-gradient(180deg, color-mix(in srgb, #19120c, transparent 30%) 0, #19120c 100%), var(--img) !important;
 }
 [class*="_theme_"] [class*="_background_"] [class*="_mainImage_"]::after {
-  background-image: linear-gradient(180deg, color-mix(in srgb, #101417, transparent 80%) 0, #101417 100%), var(--img) !important;
+  background-image: linear-gradient(180deg, color-mix(in srgb, #19120c, transparent 80%) 0, #19120c 100%), var(--img) !important;
 }
