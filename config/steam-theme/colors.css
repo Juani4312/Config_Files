@@ -6,25 +6,25 @@
 
 :root
 {
-	--m-primary: #93cdf6;
-	--m-on-primary: #001e2e;
-	--m-primary-container: #004c6d;
-	--m-tertiary: #cdc0e9;
-	--m-on-tertiary: #342b4b;
-	--m-tertiary-container: #4b4263;
+	--m-primary: #faba73;
+	--m-on-primary: #2b1700;
+	--m-primary-container: #673d00;
+	--m-tertiary: #becc9c;
+	--m-on-tertiary: #293411;
+	--m-tertiary-container: #3f4b26;
 	--m-error: #ffb4ab;
 
-	--m-surface-lowest: #0a0f12;
-	--m-surface-dim: #101417;
-	--m-surface-low: #181c20;
-	--m-surface-container: #1c2024;
-	--m-surface-high: #262a2e;
-	--m-surface-highest: #313539;
+	--m-surface-lowest: #130d07;
+	--m-surface-dim: #19120c;
+	--m-surface-low: #211a14;
+	--m-surface-container: #251e17;
+	--m-surface-high: #302921;
+	--m-surface-highest: #3b332c;
 
-	--m-outline-variant: #41484d;
-	--m-outline: #8b9198;
-	--m-on-surface-variant: #c1c7ce;
-	--m-on-surface: #dfe3e7;
+	--m-outline-variant: #50453a;
+	--m-outline: #9d8e81;
+	--m-on-surface-variant: #d4c4b5;
+	--m-on-surface: #eee0d5;
 }
 
 /* misma tipografia que waybar / kitty */

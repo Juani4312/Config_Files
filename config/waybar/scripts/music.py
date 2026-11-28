@@ -175,8 +175,15 @@ def render():
     state = {"Playing": "", "Paused": "  (paused)"}.get(status, "  (stopped)")
     vol = stream_vol.get(cls)
     vol = f" · \U000f057e {vol}%" if vol is not None else ""      # 󰕾
-    tip = (f"<b>{esc(song)}</b>{state}\n" if song else "") + \
-        f"<span alpha='55%' size='small'>{label}{vol} · Click: controls · Scroll: volume</span>"
+    # estilo de todos los tooltips de la barra: título ExtraBold y abajo, chico y
+    # atenuado, la fuente y los clicks que no son obvios (derecho / rueda)
+    hints = ("Right-click: " + ("pause" if status == "Playing" else "play")
+             + " · Scroll: volume")
+    title = (f"<span weight='800'>{esc(song)}</span>{state}" if song
+             else f"<span weight='800'>{label}</span>{state}")
+    meta = f"{label}{vol}" if song else vol.lstrip(" ·")
+    tip = f"{title}\n<span alpha='55%' size='small'>" + \
+        (f"{meta}\n" if meta else "") + f"{hints}</span>"
     write_state(active, status, cls)
     classes = [cls, status.lower()]
     if popup_open():        # sin tooltip: taparía el menú; ícono resaltado

@@ -159,6 +159,9 @@ def describe(code, is_day=1):
     return desc, group, icon
 
 
+HINTS = "Right-click: change city"
+
+
 def render(data, stale=False):
     cur = data["current"]
     day = data["daily"]
@@ -166,16 +169,16 @@ def render(data, stale=False):
     desc, group, icon = describe(cur["weather_code"], is_day)
     temp = round(cur["temperature_2m"])
     tooltip = (
-        f"<b>{data.get('_loc', DEFAULT_LOC)['name']}</b> · {desc}\n"
+        f"<span weight='800'>{data.get('_loc', DEFAULT_LOC)['name']}</span> · {desc}\n"
         f"Temperature: {cur['temperature_2m']:.1f}°C\n"
         f"Feels like: {cur['apparent_temperature']:.1f}°C\n"
         f"Min / Max: {round(day['temperature_2m_min'][0])}° / "
         f"{round(day['temperature_2m_max'][0])}°\n"
         f"Humidity: {cur['relative_humidity_2m']}%\n"
         f"Wind: {round(cur['wind_speed_10m'])} km/h\n"
-        f"<small>Updated {cur['time'][-5:]}"
+        f"<span alpha='55%' size='small'>Updated {cur['time'][-5:]}"
         + (" (offline, cached)" if stale else "")
-        + "\nClick: forecast · Right-click: change city</small>"
+        + "\n" + HINTS + "</span>"
     )
     classes = [group, "day" if is_day else "night"]
     if stale:
@@ -205,7 +208,9 @@ def main():
                 raise ValueError("cache from another city")
             out = render(data, stale=True)
         except Exception:
-            out = {"text": "\U000F0590 --°", "tooltip": "Weather unavailable",
+            out = {"text": "\U000F0590 --°",
+                   "tooltip": "<span weight='800'>Weather</span> · Unavailable\n"
+                              f"<span alpha='55%' size='small'>{HINTS}</span>",
                    "class": ["stale"]}
     print(json.dumps(out, ensure_ascii=False))
     sys.stdout.flush()

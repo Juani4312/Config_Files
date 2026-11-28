@@ -79,7 +79,7 @@
 	],
 	"format-time": "{H}h {M}min",
 	"tooltip": true,
-	"tooltip-format": "{timeTo} {power}w",
+	"tooltip-format": "<span weight='800'>Battery</span> · {capacity}%\n{timeTo}\n<span alpha='55%' size='small'>Right-click: power menu</span>",
 	"on-click-middle": "$HOME/.config/hypr/scripts/ChangeBlur.sh",
 	"on-click-right": "~/.config/waybar/scripts/popups.sh close-except wlogout; $HOME/.config/hypr/scripts/Wlogout.sh",
 },
@@ -89,21 +89,37 @@
 	"format-off": "󰂲",
 	"format-disabled": "󰂲",
 	"format-connected": "󰂱 {num_connections}",
-	"tooltip-format": "󰂯 {status}",
-	"tooltip-format-connected": "{device_enumerate}",
-	"tooltip-format-enumerate-connected": "󰂱 {device_alias} {device_battery_percentage}%",
+	"tooltip-format": "<span weight='800'>Bluetooth</span> · {status}",
+	"tooltip-format-on": "<span weight='800'>Bluetooth</span> · On, nothing connected",
+	"tooltip-format-off": "<span weight='800'>Bluetooth</span> · Off",
+	"tooltip-format-disabled": "<span weight='800'>Bluetooth</span> · Disabled",
+	"tooltip-format-connected": "<span weight='800'>Bluetooth</span> · {num_connections} connected\n{device_enumerate}",
+	"tooltip-format-enumerate-connected": "{device_alias}",
+	"tooltip-format-enumerate-connected-battery": "{device_alias} · {device_battery_percentage}%",
 	"tooltip": true,
 	"on-click": "blueman-manager",
 },
 
 "clock": {
 	"interval": 1,
-    "format": " {:%I:%M %p}", // AM PM format
-    //"format": " {:%H:%M:%S}",// 24H
+    "format": " {:%H:%M}", // 24 h (como custom/clock)
 	"format-alt": " {:%H:%M   %Y, %d %B, %A}",
-	// sin tooltip (con format-alt salía vacío); el calendario está en el click derecho
+	// sin tooltip: en waybar 0.16 el del clock integrado queda vacío después de cualquier
+	// click. Las barras usan "custom/clock" (más abajo, scripts/clock.py), que sí lo tiene.
 	"tooltip": false,
 	// click derecho: calendario (navegar meses y años) que baja desde la esquina
+	"on-click-right": "setsid -f ~/.config/waybar/scripts/calendar-popup.py"
+},
+
+// Reloj de las barras: custom (scripts/clock.py) en vez del "clock" de arriba, porque
+// en waybar 0.16 el tooltip del integrado queda vacío después de cualquier click.
+// Click = hora 24 h + fecha completa (format-alt), click derecho = calendario.
+"custom/clock": {
+	"exec": "~/.config/waybar/scripts/clock.py",
+	"return-type": "json",
+	"format": "{}",
+	"format-alt": "{alt}",
+	"tooltip": true,
 	"on-click-right": "setsid -f ~/.config/waybar/scripts/calendar-popup.py"
 },
 
@@ -258,10 +274,11 @@
 	"format-disconnected": "󰤮",
 	"format-disabled": "󰤭",
 	"format-linked": "󰈀 {ifname} (No IP)",
-	"tooltip-format": "{ipaddr}  {bandwidthUpBits}  {bandwidthDownBits}",
-	"tooltip-format-wifi": "{essid} {icon} {signalStrength}%",
-	"tooltip-format-ethernet": "{ifname} 󰈀",
-	"tooltip-format-disconnected": "󰤮 Disconnected",
+	"tooltip-format": "<span weight='800'>Network</span> · {ifname}\n<span alpha='55%' size='small'>Right-click: network settings</span>",
+	"tooltip-format-wifi": "<span weight='800'>Wi-Fi</span> · {essid}\nSignal {signalStrength}% · {ipaddr}\n<span alpha='55%' size='small'>Right-click: network settings</span>",
+	"tooltip-format-ethernet": "<span weight='800'>Ethernet</span> · {ifname}\n{ipaddr}\n<span alpha='55%' size='small'>Right-click: network settings</span>",
+	"tooltip-format-disconnected": "<span weight='800'>Network</span> · Disconnected\n<span alpha='55%' size='small'>Right-click: network settings</span>",
+	"tooltip-format-disabled": "<span weight='800'>Network</span> · Disabled\n<span alpha='55%' size='small'>Right-click: network settings</span>",
 	"max-length": 30,
 	"format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
 	"on-click": "~/.config/waybar/scripts/popups.sh close-except rofi; $HOME/.config/rofi/wifi-menu.sh",
@@ -349,11 +366,11 @@
 	"format": "{format_source}",
 	"format-source": " {volume}%",
 	"format-source-muted": "",
-	"on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-	"on-click-right": "pavucontrol -t 4",
+	"on-click": "setsid -f $HOME/.config/waybar/scripts/audio-popup.py devices",
+	"on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
 	"on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+",
 	"on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-",
-	"tooltip-format": "{source_desc} | {source_volume}%",
+	"tooltip-format": "<span weight='800'>Microphone</span> · {source_volume}%\n{source_desc}",
 	"scroll-step": 5,
 },
 

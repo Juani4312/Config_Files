@@ -184,13 +184,13 @@
 		"format": "󰌌 {}",
 		"format-en": "US",
 		"format-es": "LA",
-		"tooltip-format": "{long}",
+		"tooltip-format": "<span weight='800'>Keyboard layout</span> · {long}",
 		"on-click": "~/.config/hypr/scripts/SwitchLayout.sh"
 	},
 	// Música: SOLO tidal-hifi y DeaDBeeF (scripts/music.py escucha MPRIS con
 	// whitelist). En la barra va solo el ícono: click = mini menú
 	// (scripts/music-popup.py), click derecho = pausa/play, medio = cambiar
-	// de reproductor, rueda = ±5 s. Una variante por monitor (el argumento
+	// de reproductor, rueda = volumen de la app. Una variante por monitor (el argumento
 	// hace que el ícono se resalte solo en la barra donde está abierto el menú);
 	// "custom/music" sin argumento sirve para cualquier otra barra.
 	"custom/music": {

@@ -27,7 +27,7 @@
 "modules-left": [
 	//"idle_inhibitor",
 	//"custom/separator#blank",
-	"clock",
+	"custom/clock",
 	"custom/weather#ba",
 	"custom/separator#blank",
 	"tray",
@@ -76,7 +76,7 @@
 "margin-right": 8,
 
 "modules-left": [
-	"clock",
+	"custom/clock",
 	"custom/weather#ba",
 	"custom/separator#blank",
 	"tray",

@@ -137,7 +137,7 @@
 	"return-type": "json",
 	"format": "{}",
 	"tooltip": true,
-	"on-click": "pavucontrol",
+	"on-click": "setsid -f $HOME/.config/waybar/scripts/audio-popup.py mixer",
 	"on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
 	"on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
 	"on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
@@ -149,7 +149,7 @@
 	"on-click": "~/.config/waybar/scripts/popups.sh close-except wlogout; $HOME/.config/hypr/scripts/Wlogout.sh",
 	"on-click-right": "$HOME/.config/hypr/scripts/ChangeBlur.sh",
 	"tooltip": true,
-	"tooltip-format":"Logout Menu",
+	"tooltip-format": "<span weight='800'>Power</span>",
 },
 
 "custom/reboot": {
@@ -167,8 +167,9 @@
 },
 
 "custom/swaync": {
+	// tooltip: lo arma SwayncGroups.py (título, no molestar, click derecho); un
+	// tooltip-format acá lo pisaría con texto fijo
 	"tooltip": true,
-	"tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
 	// el ícono (campana + punto con color de matugen) lo arma SwayncGroups.py
 	"format": "{}",
 	"return-type": "json",

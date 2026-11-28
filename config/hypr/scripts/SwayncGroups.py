@@ -34,6 +34,15 @@ def save_state():
 
 COLORS = os.path.expanduser("~/.config/waybar/colors.css")
 BELL, BELL_DND, DOT = "\uf0a2", "\uf1f7", "\uf444"
+# línea de abajo de todos los tooltips de la barra: chica y atenuada
+HINT = "<span alpha='55%' size='small'>{}</span>"
+
+
+def tooltip(_n):
+    tip = "<span weight='800'>Notification center</span>"
+    if dnd:
+        tip += "\nDo not disturb is on"
+    return tip + "\n" + HINT.format("Right-click: do not disturb")
 
 
 def dot_color():
@@ -60,7 +69,7 @@ def emit():
         "text": (str(n) if n else "") + (BELL_DND if dnd else BELL)
                 + (f"<span foreground='{dot_color()}'><sup>{DOT}</sup></span>" if count else ""),
         "alt": alt,
-        "tooltip": f"{count} Notifications ({n} grupos)" if count else "No Notifications",
+        "tooltip": tooltip(n),
         "class": [alt, ring] if ring else alt,
     }
     with lock:

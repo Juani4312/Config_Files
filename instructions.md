@@ -63,6 +63,19 @@ Leé esto antes de ejecutar nada.
     el volumen interno de TIDAL. No vuelvas a copiar el `<audio>.volume` al store de TIDAL: su reproductor gapless
     hace rampas en sus dos `<audio>` al cambiar de tema (crossfade, `volume=0` al soltar uno) y un userscript que
     las seguía (`volume-sync.js`, ya borrado) dejaba a TIDAL en 0 de vez en cuando.
+17. **Tooltips de waybar:** título `<span weight='800'>Título</span> · estado`, detalle, y al final
+    `<span alpha='55%' size='small'>Right-click: … · Scroll: …</span>` (sin "Click:" ni click del medio; parlante y
+    micrófono sin esa línea). Textos en inglés. El `clock` integrado no lleva tooltip: en waybar 0.16 queda vacío
+    después de cualquier click; las barras usan `custom/clock`. Los popups se prueban sin tocar la pantalla ni el audio:
+    `AUDIO_POPUP_SHOT=/tmp/x.png …/audio-popup.py mixer|devices` (dibuja fuera de pantalla con los datos reales, no
+    manda órdenes) y `AUDIO_POPUP_TEST=3` (en pantalla, sin teclado ni mouse). Para probar volumen/salida usá un stream
+    de silencio (`pacat --playback --client-name="Popup test" /dev/zero`), nunca las apps del usuario.
+18. **Steam / Millennium:** si Steam se ve con sus colores originales, Millennium no cargó (último "Millennium" en
+    `~/.local/share/Steam/logs/console-linux.txt`). Desde que Steam corre en 64 bits (`steamrt64/steam`) hace falta
+    Millennium ≥ 3.7 con su enlace `~/.local/share/Steam/steamrt64/libXtst.so.6`. Después de una actualización de
+    Steam regenerá las reglas (`~/.config/steam-theme/build.sh --regen`) y reiniciá Steam (preguntá antes: cierra juegos).
+19. **zsh no separa variables en palabras:** `xdg-mime default app.desktop $types` con varios tipos escribe una sola
+    línea basura en `mimeapps.list`. Usá un loop en bash (o `${=types}` en zsh).
 
 ---
 
@@ -276,6 +289,9 @@ Si Steam cambia sus clases CSS, el tema queda incompleto: `~/.config/steam-theme
 | Waybar: el clima muestra otra ciudad / volver a Buenos Aires | Click derecho en la temperatura para buscar otra. Para volver al valor por defecto: `rm ~/.local/state/waybar-weather/location.json` (también borra las recientes) y click en la temperatura → `R`. El buscador se prueba sin tomar el teclado con `WEATHER_POPUP_TEST=3 WEATHER_SEARCH_QUERY=cordoba …/weather-search.py`. |
 | `hyprctl dispatch ...` da error | Usá la sintaxis Lua (`hl.dsp.*`). |
 | Steam tarda minutos en abrir | No pongas el CSS en quick.css de Millennium; el tema `matugen` lo inyecta por ventana. |
+| Steam con sus colores originales (no sigue el fondo) | Millennium no cargó: con el cliente de 64 bits hace falta `yay -S millennium` ≥ 3.7 (no `millennium-bin`) y que exista `~/.local/share/Steam/steamrt64/libXtst.so.6`. Después `~/.config/steam-theme/build.sh --regen` y reiniciar Steam. |
+| Waybar: el reloj en AM/PM o sin tooltip | En `~/.config/waybar/config` (local) tiene que estar `"custom/clock"` en vez de `"clock"`. |
+| Waybar: click en el parlante/micrófono no abre nada | `~/.config/waybar/scripts/audio-popup.py mixer` en una terminal muestra el error (necesita `gtk-layer-shell`, `python-gobject`, `pactl`; el medidor usa `parec`). |
 | tidal-hifi: las flechas no hacen nada | `grep -c tidal-hifi-userscripts-loader /opt/tidal-hifi/resources/app.asar` debe dar ≥1; si da 0, corré el patcher con sudo y reiniciá tidal-hifi. El hook solo actúa en actualizaciones por pacman. |
 | `git push` → `Permission denied (publickey)` | La clave SSH tiene passphrase: corré el push desde tu terminal (o con `ssh-agent`). |
 

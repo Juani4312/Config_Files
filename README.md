@@ -80,8 +80,9 @@ Todo lo de esta tabla está instalado en esta PC; los paquetes exactos están en
 | Steam | Millennium con tema `matugen` | `config/steam-theme`, `config/millennium`, `extra/steam-millennium-theme` |
 | Minecraft | PrismLauncher (tema matugen) | `extra/prismlauncher-theme` |
 | Calculadora | Qalculate (colores de matugen) | `config/qalculate/qalculate-gtk.cfg` |
+| Visor de imágenes | Loupe (default de todas las imágenes; flota centrado, opaco como el video) | `config/mimeapps.list`, `config/hypr/configs/windowrules.lua` |
 | Monitor / info | btop, fastfetch, cava | `config/btop`, `config/fastfetch`, `config/cava` |
-| Audio | PipeWire + WirePlumber, pavucontrol (`SUPER+K`), pamixer, playerctl | `config/pavucontrol.ini` |
+| Audio | PipeWire + WirePlumber, mezclador propio en la barra (click en el parlante / micrófono), pavucontrol (`SUPER+K`), pamixer, playerctl | `config/waybar/scripts/audio-popup.py`, `config/pavucontrol.ini` |
 | Brillo / energía | brightnessctl, power-profiles-daemon | — |
 | Red / Bluetooth | NetworkManager (nm-applet, `nmcli`), BlueZ + Blueman | — |
 | Capturas / portapapeles | grim + slurp (`SUPER+P`), wl-clipboard + cliphist (`SUPER+V`), hyprpicker (`SUPER+SHIFT+C`) | `config/hypr/scripts` |
@@ -180,7 +181,16 @@ Matugen les genera el tema, pero no figuran en `packages/`; instalalas aparte si
     isla a `:nth-child(3)`). Al pasar el mouse, cada workspace se enmarca en un cuadradito redondeado (borde fino +
     fondo leve en `@primary`) sin mover la isla. `scripts/ws-listener.py` sigue los eventos de Hyprland (tolera los
     especiales sin `id` de Hyprland 0.57 y se reconecta si falla).
-  - Volumen propio (`scripts/volume.py`, con `pactl subscribe`): las ondas del parlante se animan al pasar el mouse.
+  - **Audio** (`scripts/audio-popup.py`, GTK3 + layer-shell): una tarjeta que baja desde la esquina de arriba a la
+    derecha, con dos pestañas. Click en el parlante = **Apps**: volumen general y salida por defecto arriba, y una
+    fila por cada app que suena (ícono, qué reproduce o "Paused", volumen, mute y **su propia salida**:
+    `move-sink-input`, WirePlumber la recuerda por app). Click en el micrófono = **Devices**: salidas y entradas con
+    volumen, mute, cuál es la de por defecto (click en la fila; no mueve las apps que tienen salida elegida) y un
+    medidor de nivel en cada entrada (`parec`, solo mientras se ve la pestaña). Click derecho en cualquiera de los
+    dos = mute; rueda = volumen. `Tab` / `1` / `2` cambian de pestaña, 󰒓 abre pavucontrol; se cierra con `Esc`, click
+    afuera o alejando el mouse. "UMC204HD 192k Line A" se muestra "Line A" con la placa abajo; nombres e íconos
+    propios en `~/.config/waybar/audio-names.json` (`{"<node name>": {"name": "Speakers", "icon": "speaker"}}`).
+    Las ondas del parlante (`scripts/volume.py`, con `pactl subscribe`) se animan al pasar el mouse.
   - Indicador de idioma del teclado (`hyprland/language#kb` en `UserModules`): muestra `󰌌 US` / `󰌌 LA`, se
     actualiza solo con `SUPER+Space` y al hacer click cambia de idioma (mismo `SwitchLayout.sh`, con notificación).
     Va en `modules-right` de `config`, que es local por máquina: en la laptop hay que agregarlo a mano.
@@ -200,11 +210,14 @@ Matugen les genera el tema, pero no figuran en `packages/`; instalalas aparte si
     En esta PC hay uno por barra (`custom/music#dp3` / `#hdmi`, el argumento resalta solo el ícono del monitor
     con el menú abierto); en otra máquina agregá `"custom/music"` al principio de `modules-right` de `config`.
     Usa `playerctl`, `gtk-layer-shell` (dependencias de waybar) y `python-gobject`.
-  - **Reloj:** click derecho = calendario (`scripts/calendar-popup.py`, GTK3 + layer-shell) que baja desde la
+  - **Reloj** (`custom/clock`, `scripts/clock.py`): hora en 24 h; click izquierdo alterna hora / fecha completa.
+    Es un módulo custom porque el tooltip del `clock` integrado de waybar 0.16 queda vacío después de cualquier click.
+    Click derecho = calendario (`scripts/calendar-popup.py`, GTK3 + layer-shell) que baja desde la
     esquina, debajo de la hora: mes con números de semana ISO (la semana empieza según el locale), hoy resaltado en
     `@primary`; `‹ ›` / `← →` / rueda cambian de mes (con deslizamiento), `« »` / `↑ ↓` de año, y tocando el mes
     o el año se abre una grilla para elegirlos (`m` / `y`); `Home` / "Today" vuelve a hoy. Se cierra con `Esc`,
-    click afuera o alejando el mouse. La hora no tiene tooltip (click izquierdo alterna hora / fecha completa).
+    click afuera o alejando el mouse. Tooltip con la fecha y el lugar (sale de la zona horaria del sistema).
+    En otra máquina reemplazá `"clock"` por `"custom/clock"` en `config` (es local).
   - **Clima** (`custom/weather#ba`, `scripts/weather*.py`): a la derecha del reloj, ícono según el tiempo +
     temperatura actual de la ciudad elegida ([Open-Meteo](https://open-meteo.com), sin API key, cada 15 min; sin red
     muestra el último valor guardado, atenuado). Tooltip con condición, sensación térmica, mín/máx, humedad y viento.
@@ -219,12 +232,16 @@ Matugen les genera el tema, pero no figuran en `packages/`; instalalas aparte si
       **recientes** (✓ en la actual). `↑/↓`, `Enter`, `Esc`. Sin layer-shell usa `rofi -dmenu`.
     - La ciudad elegida y las recientes se guardan en `~/.local/state/waybar-weather/location.json`, **fuera** de
       `~/.config` a propósito: no se sube al repo y cada máquina tiene la suya. Sin ese archivo: Buenos Aires.
-    - Va en `modules-left` de `config` (local: en otra máquina agregalo después de `"clock"`).
+    - Va en `modules-left` de `config` (local: en otra máquina agregalo después de `"custom/clock"`).
   - Campana de swaync que suena una vez con cada notificación nueva; batería que "respira" cargando y titila crítica;
     botón de apagado con glow en `@primary`. Micro-animaciones de hover (una vez): la nota de música salta, la
     tecla del idioma se hunde y el wifi emite dos ondas de brillo.
+  - **Tooltips:** todos con el mismo formato: título en ExtraBold · estado, el detalle debajo y al final una línea
+    chica y atenuada **solo** con el click derecho y la rueda (el click izquierdo es obvio); el parlante y el
+    micrófono no la llevan. El texto va en SemiBold (`tooltip label` en `style.css`; el `*` de arriba pone todo en bold
+    y el `<b>` no resaltaba).
   - **Una ventana de la barra a la vez:** `scripts/popups.sh close-except <x>` cierra las demás (menú de música,
-    clima, buscador, calendario, panel de swaync, menú wifi, wlogout). `scripts/popups-daemon.py` (`custom/popups-daemon`, lo
+    clima, buscador, calendario, audio, panel de swaync, menú wifi, wlogout). `scripts/popups-daemon.py` (`custom/popups-daemon`, lo
     lanza waybar) cierra el resto cuando se abre el panel de swaync —aunque sea con un atajo— y lo cierra si el
     mouse se aleja 0,7 s (solo después de haber pasado por encima). Click afuera lo cierra el propio swaync.
     En otra máquina agregá `"custom/popups-daemon"` (y `custom/special-flag#…` si usás las burbujas) a `config`.
@@ -255,6 +272,9 @@ Matugen les genera el tema, pero no figuran en `packages/`; instalalas aparte si
 - **Steam (Millennium):** `steam-theme/generate.py` extrae las reglas de color del CSS de Steam y las re-emite como
   `var(--m-*)`; `build.sh` arma `client.css`/`webkit.css` del tema `matugen`. Se inyecta solo en las ventanas
   principales (no en el login) para que Steam arranque rápido. Tras una actualización de Steam: `build.sh --regen`.
+  Necesita **Millennium ≥ 3.7** (paquete `millennium` de AUR, que se compila): desde noviembre de 2026 Steam usa el
+  cliente de 64 bits (`steamrt64`) y las versiones anteriores —y `millennium-bin`, que todavía trae solo las
+  librerías de 32 bits— no cargan, así que Steam queda con sus colores originales.
 - **Vesktop:** paleta de matugen sobre el layout de midnight-discord (`themes/lib/midnight-fixed.css` tiene los nombres
   de clase nuevos de Discord).
 - **tidal-hifi, ZapZap, PrismLauncher, VS Code, btop, cava, Qalculate, kitty, Spicetify:** ver la tabla de templates.

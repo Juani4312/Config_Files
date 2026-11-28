@@ -4,6 +4,7 @@
 -- Opacidad sin foco: transparency_dif_low/mid/high (definidas en opacity.lua)
 
 hl.window_rule({ match = { tag = "multimedia_video" }, no_blur = true, opacity = inactive_opacity_rule(1.0, transparency_dif_high) })
+hl.window_rule({ match = { class = "^(org.gnome.Loupe)$" }, no_blur = true, opacity = inactive_opacity_rule(1.0, transparency_dif_high) }) -- imágenes: opacas con foco, como el video
 hl.window_rule({ match = { tag = "settings" }, opacity = inactive_opacity_rule(0.8, transparency_dif_mid) })
 hl.window_rule({ match = { class = "^(org.gnome.Nautilus)$" }, opacity = inactive_opacity_rule(0.8, transparency_dif_mid) })
 hl.window_rule({ match = { class = "^(nemo)$" }, opacity = inactive_opacity_rule(0.8, transparency_dif_mid) })
@@ -36,6 +37,7 @@ hl.layer_rule({ match = { namespace = "^autoscroll-indicator$" }, no_anim = true
 hl.layer_rule({ match = { namespace = "^waybar-music$" }, animation = "popin 90%" })
 hl.layer_rule({ match = { namespace = "^weather-popup$" }, animation = "fade" })
 hl.layer_rule({ match = { namespace = "^calendar-popup$" }, animation = "fade" })
+hl.layer_rule({ match = { namespace = "^audio-popup$" }, animation = "fade" })
 hl.layer_rule({ match = { namespace = "^swaync-control-center$" }, animation = "fade" })
 hl.layer_rule({ match = { namespace = "^logout_dialog$" }, animation = "fade" })
 
@@ -54,6 +56,9 @@ hl.layer_rule({
 
 hl.window_rule({ match = { tag = "settings" }, float = true })
 hl.window_rule({ match = { tag = "viewer" }, float = true })
+-- Loupe (visor de imágenes por defecto): flota centrado; el tamaño lo elige Loupe
+-- según la imagen (vertical / horizontal / chica)
+hl.window_rule({ match = { class = "^(org.gnome.Loupe)$" }, float = true, center = true })
 hl.window_rule({ match = { tag = "multimedia_video" }, float = true, size = "900 506" })
 hl.window_rule({ match = { class = "^(org.pulseaudio.pavucontrol)$" }, float = true, size = "monitor_w*0.5 monitor_h*0.6" })
 hl.window_rule({ match = { class = "^(blueman-manager)$" }, float = true, size = "520 380", center = true })

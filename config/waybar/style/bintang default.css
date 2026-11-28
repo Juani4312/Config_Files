@@ -29,6 +29,10 @@ tooltip {
 
 tooltip label{
 	color: @inverse_surface;
+	/* el * de arriba pone todo en bold: en los tooltips el texto va SemiBold y el
+	   título ExtraBold (<span weight='800'>) para que resalte; abajo va la línea
+	   chica y atenuada con el click derecho / la rueda */
+	font-weight: 600;
 }
 /*-----module groups----*/
 .modules-right {
@@ -119,6 +123,7 @@ tooltip label{
 #battery,
 #bluetooth,
 #clock,
+#custom-clock,
 #cpu,
 #disk,
 #idle_inhibitor,
@@ -186,6 +191,8 @@ tooltip label{
    Por eso los custom usan `box:hover > #custom-x` (se deja el selector viejo). */
 /* hover: "levanta" el módulo con un fondo suave */
 #clock:hover,
+#custom-clock:hover,
+box:hover > #custom-clock,
 #network:hover,
 #bluetooth:hover,
 #battery:hover,

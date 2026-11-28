@@ -17,6 +17,9 @@ import signal
 import subprocess
 import sys
 import threading
+import os
+
+NAMES = os.path.expanduser("~/.config/waybar/audio-names.json")
 
 PLACEHOLDER = '<span alpha="1"></span>'   # reserva el ancho del parlante
 HEADPHONE = ""
@@ -40,17 +43,39 @@ def run(*cmd):
         return ""
 
 
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def device_label(name, desc, card):
+    """Como en audio-popup.py: 'UMC204HD 192k Line A' -> 'Line A · UMC204HD 192k', o el
+    nombre propio de ~/.config/waybar/audio-names.json."""
+    label = desc
+    if card and desc.startswith(card) and len(desc) > len(card):
+        label = desc[len(card):].strip()
+    try:
+        with open(NAMES) as f:
+            alias = json.load(f).get(name)
+        alias = alias if isinstance(alias, str) else (alias or {}).get("name")
+        if alias:
+            label = alias
+    except (OSError, ValueError, AttributeError):
+        pass
+    return f"{label} · {card}" if card and label != card else label
+
+
 def read_sink():
     name = run("pactl", "get-default-sink").strip()
     m = re.search(r"(\d+)%", run("pactl", "get-sink-volume", "@DEFAULT_SINK@"))
     vol = int(m.group(1)) if m else 0
     muted = "yes" in run("pactl", "get-sink-mute", "@DEFAULT_SINK@")
-    desc, port = name, ""
+    desc, port, card = name, "", ""
     try:
         for s in json.loads(run("pactl", "-f", "json", "list", "sinks") or "[]"):
             if s.get("name") == name:
                 desc = s.get("description", name)
                 port = (s.get("active_port") or "").lower()
+                card = (s.get("properties") or {}).get("device.description") or ""
                 break
     except ValueError:
         pass
@@ -67,7 +92,9 @@ def read_sink():
     else:
         text = f"{PLACEHOLDER} {btxt}{vol}%"
         classes.append("spk-0" if vol <= 0 else "spk-1" if vol < 50 else "spk-2")
-    tip = f"{desc} | {vol}%" + (" (mute)" if muted else "")
+    # sin línea de clicks (el usuario no la quiere en parlante/micrófono)
+    tip = (f"<span weight='800'>Volume</span> · {'Muted' if muted else f'{vol}%'}\n"
+           f"{esc(device_label(name, desc, card))}")
     return json.dumps({"text": text, "tooltip": tip, "class": classes})
 
 
