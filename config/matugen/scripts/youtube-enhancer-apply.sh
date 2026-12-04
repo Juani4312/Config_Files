@@ -15,7 +15,9 @@ done
 EXT_ID=enhancerforyoutube@maximerf.addons.mozilla.org
 PY=~/.config/matugen/scripts/moz_ext_storage.py
 
-if pgrep -x librewolf >/dev/null; then echo "youtube-enhancer: librewolf abierto, no se escribe"; exit 1; fi
+# por la ruta del binario, no `pgrep -x librewolf`: el wrapper ~/.local/bin/librewolf
+# (que llama a este script) tambien se llama "librewolf" y daria siempre "abierto"
+if pgrep -u "$UID" -f '^/usr/lib/librewolf/librewolf( |$)' >/dev/null; then echo "youtube-enhancer: librewolf abierto, no se escribe"; exit 1; fi
 [[ -f $SRC/custom.css && -f $SRC/colors.json ]] || { echo "youtube-enhancer: faltan $SRC/custom.css/colors.json"; exit 1; }
 
 # UUID interno de la extension (cambia si se reinstala)

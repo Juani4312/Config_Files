@@ -3,9 +3,12 @@
 # para Enhancer for YouTube (Super+W con LibreWolf abierto y sin reiniciarlo),
 # lo escribe en el storage de la extension. Solo se puede con LibreWolf cerrado,
 # o sea justo ahora. Lo usan el keybind (Super+B) y librewolf.desktop.
+# OJO: este script se llama "librewolf", asi que `pgrep -x librewolf` se
+# encuentra a si mismo; se busca el binario real por la ruta del comando.
+BIN=/usr/lib/librewolf/librewolf
 SRC=~/.config/youtube-enhancer
-if ! pgrep -x librewolf >/dev/null &&
+if ! pgrep -u "$UID" -f "^$BIN( |\$)" >/dev/null &&
    [[ ! -f $SRC/.applied || $SRC/custom.css -nt $SRC/.applied || $SRC/colors.json -nt $SRC/.applied ]]; then
   ~/.config/matugen/scripts/youtube-enhancer-apply.sh >>"${XDG_RUNTIME_DIR:-/tmp}/theme-reload.log" 2>&1
 fi
-exec /usr/lib/librewolf/librewolf "$@"
+exec "$BIN" "$@"
